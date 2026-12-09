@@ -1,0 +1,1059 @@
+{
+  "datasets": [
+    {
+      "name": "monthly",
+      "displayName": "Monthly performance (month x state x segment)",
+      "queryLines": [
+        "SELECT reporting_month, state, risk_segment, earned_premium, earned_exposure, claim_count, incurred_loss, cat_incurred_loss FROM workspace.hoins_risk_analytics.v_monthly_performance"
+      ]
+    },
+    {
+      "name": "renewals",
+      "displayName": "Renewal decisions",
+      "queryLines": [
+        "SELECT term_expiration_date, state, risk_segment, payment_plan, customer_age_band, acquisition_channel, is_renewed FROM workspace.hoins_risk_analytics.v_renewal_outcomes"
+      ]
+    },
+    {
+      "name": "quotes",
+      "displayName": "Quotes",
+      "queryLines": [
+        "SELECT quote_date, state, risk_segment, acquisition_channel, is_bound FROM workspace.hoins_risk_analytics.v_quote_conversion"
+      ]
+    },
+    {
+      "name": "scorecard",
+      "displayName": "State scorecard (24 months)",
+      "queryLines": [
+        "SELECT state, ROUND(earned_premium, 0) AS earned_premium, ROUND(100 * loss_ratio, 1) AS loss_ratio_pct, ROUND(100 * non_cat_loss_ratio, 1) AS non_cat_loss_ratio_pct, ROUND(100 * claim_frequency, 1) AS frequency_per_100, ROUND(claim_severity, 0) AS claim_severity, ROUND(100 * written_premium_growth_yoy, 1) AS wp_growth_pct, ROUND(100 * quote_to_bind_rate, 1) AS quote_to_bind_pct, ROUND(100 * retention_rate, 1) AS retention_pct FROM workspace.hoins_risk_analytics.v_state_scorecard ORDER BY loss_ratio DESC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "portfolio",
+      "displayName": "Portfolio overview",
+      "layout": [
+        {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          },
+          "widget": {
+            "name": "hdr",
+            "textbox_spec": "# Homeowners Insurance Risk Analytics\n**Synthetic data** generated for a portfolio project - not real policyholder, company or market data. Accident-period losses valued 2025-12-31 (case incurred, no IBNR). Nov-Dec 2025 are immature."
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          },
+          "widget": {
+            "name": "f_state",
+            "queries": [
+              {
+                "name": "filter_state_monthly",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "filter_state_renewals",
+                "query": {
+                  "datasetName": "renewals",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "filter_state_quotes",
+                "query": {
+                  "datasetName": "quotes",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "filter_state_scorecard",
+                "query": {
+                  "datasetName": "scorecard",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "showTitle": true,
+                "title": "State"
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "state",
+                    "displayName": "state",
+                    "queryName": "filter_state_monthly"
+                  },
+                  {
+                    "fieldName": "state",
+                    "displayName": "state",
+                    "queryName": "filter_state_renewals"
+                  },
+                  {
+                    "fieldName": "state",
+                    "displayName": "state",
+                    "queryName": "filter_state_quotes"
+                  },
+                  {
+                    "fieldName": "state",
+                    "displayName": "state",
+                    "queryName": "filter_state_scorecard"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 1
+          },
+          "widget": {
+            "name": "f_segment",
+            "queries": [
+              {
+                "name": "filter_risk_segment_monthly",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "risk_segment",
+                      "expression": "`risk_segment`"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "filter_risk_segment_renewals",
+                "query": {
+                  "datasetName": "renewals",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "risk_segment",
+                      "expression": "`risk_segment`"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "filter_risk_segment_quotes",
+                "query": {
+                  "datasetName": "quotes",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "risk_segment",
+                      "expression": "`risk_segment`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "frame": {
+                "showTitle": true,
+                "title": "Risk segment"
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "risk_segment",
+                    "displayName": "risk_segment",
+                    "queryName": "filter_risk_segment_monthly"
+                  },
+                  {
+                    "fieldName": "risk_segment",
+                    "displayName": "risk_segment",
+                    "queryName": "filter_risk_segment_renewals"
+                  },
+                  {
+                    "fieldName": "risk_segment",
+                    "displayName": "risk_segment",
+                    "queryName": "filter_risk_segment_quotes"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_ep",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(SUM(`earned_premium`) / 1e6, 2)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Earned premium ($M)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Earned premium ($M)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_il",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(SUM(`incurred_loss`) / 1e6, 2)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Incurred losses ($M)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Incurred losses ($M)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_lr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(100 * SUM(`incurred_loss`) / SUM(`earned_premium`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Loss ratio (%)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Loss ratio (%)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_freq",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(100 * SUM(`claim_count`) / SUM(`earned_exposure`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Claims per 100 house-years"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Claims per 100 house-years"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 4,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_conv",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "quotes",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(100 * SUM(`is_bound`) / COUNT(`*`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Quote-to-bind (%)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Quote-to-bind (%)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 5,
+            "y": 3,
+            "width": 1,
+            "height": 2
+          },
+          "widget": {
+            "name": "c_ret",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "renewals",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "value",
+                      "expression": "ROUND(100 * SUM(`is_renewed`) / COUNT(`*`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "frame": {
+                "showTitle": true,
+                "title": "Retention (%)"
+              },
+              "encodings": {
+                "value": {
+                  "fieldName": "value",
+                  "displayName": "Retention (%)"
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "b_lr_state",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`incurred_loss`) / SUM(`earned_premium`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Loss ratio by state (%) - incurred / earned premium"
+              },
+              "mark": {
+                "colors": [
+                  "#257DE0"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "state",
+                  "displayName": "state",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "axis": {
+                    "title": "state"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Loss ratio (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Loss ratio (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "b_lr_seg",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "risk_segment",
+                      "expression": "`risk_segment`"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`incurred_loss`) / SUM(`earned_premium`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Loss ratio by underwriting tier (%)"
+              },
+              "mark": {
+                "colors": [
+                  "#257DE0"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "risk_segment",
+                  "displayName": "risk_segment",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "axis": {
+                    "title": "risk_segment"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Loss ratio (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Loss ratio (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "l_lr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "monthly(reporting_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `reporting_month`)"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`incurred_loss`) / SUM(`earned_premium`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly loss ratio (%) - catastrophe months spike"
+              },
+              "mark": {
+                "colors": [
+                  "#257DE0"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(reporting_month)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "axis": {
+                    "title": "Month"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Loss ratio (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Loss ratio (%)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 11,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "l_freq",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "monthly",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "monthly(reporting_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `reporting_month`)"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`claim_count`) / SUM(`earned_exposure`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly claim frequency (per 100 house-years)"
+              },
+              "mark": {
+                "colors": [
+                  "#F47230"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(reporting_month)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "axis": {
+                    "title": "Month"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Claims per 100",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Claims per 100"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "b_conv",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "quotes",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`is_bound`) / COUNT(`*`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Quote-to-bind rate by state (%)"
+              },
+              "mark": {
+                "colors": [
+                  "#257DE0"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "state",
+                  "displayName": "state",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "axis": {
+                    "title": "state"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Quote-to-bind (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Quote-to-bind (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 17,
+            "width": 3,
+            "height": 6
+          },
+          "widget": {
+            "name": "b_ret",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "renewals",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "payment_plan",
+                      "expression": "`payment_plan`"
+                    },
+                    {
+                      "name": "y",
+                      "expression": "ROUND(100 * SUM(`is_renewed`) / COUNT(`*`), 1)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "frame": {
+                "showTitle": true,
+                "title": "Retention by payment plan (%)"
+              },
+              "mark": {
+                "colors": [
+                  "#257DE0"
+                ]
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "payment_plan",
+                  "displayName": "payment_plan",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "axis": {
+                    "title": "payment_plan"
+                  }
+                },
+                "y": {
+                  "fieldName": "y",
+                  "displayName": "Retention (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "title": "Retention (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 23,
+            "width": 6,
+            "height": 7
+          },
+          "widget": {
+            "name": "t_score",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "scorecard",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "earned_premium",
+                      "expression": "`earned_premium`"
+                    },
+                    {
+                      "name": "loss_ratio_pct",
+                      "expression": "`loss_ratio_pct`"
+                    },
+                    {
+                      "name": "non_cat_loss_ratio_pct",
+                      "expression": "`non_cat_loss_ratio_pct`"
+                    },
+                    {
+                      "name": "frequency_per_100",
+                      "expression": "`frequency_per_100`"
+                    },
+                    {
+                      "name": "claim_severity",
+                      "expression": "`claim_severity`"
+                    },
+                    {
+                      "name": "wp_growth_pct",
+                      "expression": "`wp_growth_pct`"
+                    },
+                    {
+                      "name": "quote_to_bind_pct",
+                      "expression": "`quote_to_bind_pct`"
+                    },
+                    {
+                      "name": "retention_pct",
+                      "expression": "`retention_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "frame": {
+                "showTitle": true,
+                "title": "State scorecard (24 months; growth = 2025 vs 2024 written premium)"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "state",
+                    "displayName": "State",
+                    "title": "State",
+                    "type": "string",
+                    "visible": true,
+                    "order": 100000,
+                    "displayAs": "string",
+                    "alignContent": "left"
+                  },
+                  {
+                    "fieldName": "earned_premium",
+                    "displayName": "Earned premium",
+                    "title": "Earned premium",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100001,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0"
+                  },
+                  {
+                    "fieldName": "loss_ratio_pct",
+                    "displayName": "Loss ratio %",
+                    "title": "Loss ratio %",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100002,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  },
+                  {
+                    "fieldName": "non_cat_loss_ratio_pct",
+                    "displayName": "Non-cat LR %",
+                    "title": "Non-cat LR %",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100003,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  },
+                  {
+                    "fieldName": "frequency_per_100",
+                    "displayName": "Freq /100",
+                    "title": "Freq /100",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100004,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  },
+                  {
+                    "fieldName": "claim_severity",
+                    "displayName": "Severity",
+                    "title": "Severity",
+                    "type": "integer",
+                    "visible": true,
+                    "order": 100005,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0"
+                  },
+                  {
+                    "fieldName": "wp_growth_pct",
+                    "displayName": "WP growth %",
+                    "title": "WP growth %",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100006,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  },
+                  {
+                    "fieldName": "quote_to_bind_pct",
+                    "displayName": "Quote-to-bind %",
+                    "title": "Quote-to-bind %",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100007,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  },
+                  {
+                    "fieldName": "retention_pct",
+                    "displayName": "Retention %",
+                    "title": "Retention %",
+                    "type": "float",
+                    "visible": true,
+                    "order": 100008,
+                    "displayAs": "number",
+                    "alignContent": "right",
+                    "numberFormat": "#,##0.0"
+                  }
+                ]
+              },
+              "condensed": true,
+              "itemsPerPage": 25,
+              "withRowNumber": false
+            }
+          }
+        },
+        {
+          "position": {
+            "x": 0,
+            "y": 30,
+            "width": 6,
+            "height": 2
+          },
+          "widget": {
+            "name": "notes",
+            "textbox_spec": "**Definitions.** Loss ratio = incurred / earned premium. Frequency = claims excluding Closed Without Payment / earned house-years. Retention = renewed / renewal decisions. All ratios are ratios of sums. Premium minus losses is not underwriting profit (expenses are not modeled). Source: `workspace.hoins_risk_analytics` views; validated in `reports/validation_report.csv`."
+          }
+        }
+      ]
+    }
+  ]
+}
