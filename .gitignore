@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Secrets / credentials — never commit
+.env
+.env.*
+!.env.example
+.databrickscfg
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+token*.txt
+.mcp.json
+
+# Large generated data (reproducible via `python -m src.generate_data`)
+data/raw/
+data/clean/
+data/*.duckdb
+data/*.duckdb.wal
+
+# Excel lock/temp files
+~$*.xlsx
+~$*.xlsm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json

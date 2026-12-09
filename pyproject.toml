@@ -1,0 +1,11 @@
+[project]
+name = "homeowners-insurance-risk-analytics"
+version = "1.0.0"
+description = "Synthetic homeowners insurance pricing & risk analytics: Python, SQL, Databricks, Genie, MCP, and independent validation of AI-generated results."
+requires-python = ">=3.12"
+readme = "README.md"
+license = { file = "LICENSE" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
