@@ -27,7 +27,7 @@ used narrow, verifiable steps: inspect -> read docs -> implement -> run -> compa
 
 | Outcome | Count | Detail |
 |---|---|---|
-| Numeric results matching all independent sources | 153 of 153 Genie values checked | State loss ratios, monthly frequency/severity, segment loss ratios, conversion, retention, written-premium growth, the +5% scenario, follow-up values |
+| Numeric results matching all independent sources | 152 of 152 Genie-computed values (plus 1 narrative-consistency check, the Q5 FAIL) | State loss ratios, monthly frequency/severity, segment loss ratios, conversion, retention, written-premium growth, the +5% scenario, follow-up values |
 | Narrative error | 1 (Q5) | Invented thresholds (LR < 60%, growth > 70%), then listed FL (growth 69.6%) as meeting them |
 | Interpretation flags | Q3, Q4, Q6 | Missing immaturity caveat; silently changed scope to 2025; conclusions drawn from single-claim cells |
 | Clarification request | Q10 | Appropriate for a vague question; correct after explicit criteria |

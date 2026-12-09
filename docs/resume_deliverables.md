@@ -1,11 +1,25 @@
 # Resume Deliverables
 
-Only technologies that were actually used successfully in this project are listed. Items marked *(Phase 2)* may be
-added only after they are built and verified; check `implementation_status.md` first.
+Every claim below is backed by a tested artifact in this repository (see the README "What is verified" table).
+Not built, so not listed: Power BI report, severity model.
 
 ## Project title
 
 **Homeowners Insurance Pricing & Risk Analytics (AI-Assisted, Independently Validated)**
+
+## One-line description (resume project heading)
+
+Synthetic homeowners pricing & risk analytics in Python, SQL and Databricks, with Databricks Genie answers independently
+validated across 170 checks against SQL, Pandas, MCP tools and an Excel model.
+
+## Short description (2-3 sentences, for applications or portfolio)
+
+Built an end-to-end homeowners insurance analytics project on a synthetic 25k-policy book: data generation and quality
+checks, a constrained SQL database, a Databricks Delta pipeline, an AI/BI dashboard, an Excel model (Power Query,
+PivotTables, VBA), and loss ratio, frequency, severity, conversion and retention analysis. Configured Databricks Genie
+and connected it to Claude Code through MCP, then audited its answers: all 152 computed values were correct, but one
+narrative conclusion was wrong and three answers had interpretation flaws. Tested with 76 automated tests and 170
+cross-source validation checks.
 
 ## Resume bullets (choose 3-4)
 
@@ -15,7 +29,7 @@ added only after they are built and verified; check `implementation_status.md` f
 - Built a read-only MCP server (13 governed metric tools) and connected Claude Code to Databricks' managed Genie MCP with OAuth, so an AI agent's answer could be validated in the same workflow.
 - Identified catastrophe-driven loss ratios (LA 141%, MS 112%) with adverse-selection signals, and roof age as a key frequency driver (Poisson GLM: +18% per 10 years, 95% CI 14-23%), and translated them into hedged, prioritized recommendations.
 - Built an Excel workbook (Power Query over 325k exposure rows, PivotTables, VBA automation) and a Databricks AI/BI dashboard; the Excel results matched SQL and Python on all 47 cross-checks.
-- Modeled premium-change scenarios with documented assumptions and exclusions, showing that a 7% severity trend offsets most of a 5% rate increase.
+- Modeled premium-change scenarios with documented assumptions and exclusions, showing that a 7% severity trend more than offsets a 5% rate increase.
 
 ## Skills line
 

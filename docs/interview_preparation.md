@@ -87,7 +87,7 @@ frequency into a pure premium.
 **16. Interpret the +5% pricing scenario.**
 Holding exposure and losses constant, the 2025 loss ratio goes from 68.0% to 64.8% (68.0 / 1.05). That is mechanical. It
 ignores customer response, adverse selection, expenses, the time it takes for rate to earn in, and regulatory approval. With a
-7% severity trend, a 5% increase roughly holds the loss ratio flat. I never call premium minus losses "profit"; it's a
+7% severity trend, a 5% increase is not enough: the modeled loss ratio rises to 69.3%, and about 7% is needed just to stay at 68.0%. I never call premium minus losses "profit"; it's a
 loss margin before expenses.
 
 ## AI tools and validation
@@ -98,7 +98,7 @@ definitions and join rules, join specs, three SQL measures, a filter and seven e
 questions were benchmarks only, *not* examples, so Genie couldn't just replay my SQL.
 
 **18. What did Genie get wrong?**
-Its numbers were right in all 153 values checked. The errors were in interpretation. Q5: it invented thresholds and listed
+Its numbers were right in all 152 computed values I checked. The errors were in interpretation. Q5: it invented thresholds and listed
 Florida as meeting "growth > 70%" with 69.6% growth. Q4: it silently restricted the answer to 2025. Q6: it drew conclusions
 from cells with one claim. Q3: it omitted the immaturity caveat. So I validate the framing and narrative, not just the arithmetic.
 

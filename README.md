@@ -33,14 +33,31 @@ independent implementations (170 checks):
 
 | Outcome | Detail |
 |---|---|
-| **Arithmetic: 153 / 153 Genie values correct** | Matched base-table SQL (DuckDB and Databricks), Pandas, MCP tools and an Excel workbook (47 Excel checks) |
+| **Arithmetic: 152 / 152 Genie-computed values correct** | Each matched independent base-table SQL (DuckDB and Databricks), Pandas and, where applicable, the MCP tools |
 | **1 FAIL (Q5)** | Narrative invented thresholds (LR < 60%, growth > 70%), then listed FL with 69.6% growth as meeting them |
 | **3 FLAGs** | Q3: no immaturity caveat · Q4: silently restricted to 2025 · Q6: conclusions from single-claim cells |
 | Q10 | Asked for clarification on a vague question; correct after explicit criteria |
 
+Overall: 170 checks, 159 PASS, 7 FLAG, 1 FAIL, 3 EXPECTED_MISMATCH (deliberate wrong-method demonstrations, such as
+averaging state loss ratios, which must differ).
+
 **Lesson:** with curated views and definitions, AI SQL was reliable. The analyst's job shifts to checking scope,
 thresholds, sample size and narrative. See [genie/configuration.md](genie/configuration.md) and
 [reports/validation_report.csv](reports/validation_report.csv).
+
+## What is verified
+
+| Component | Evidence | Result |
+|---|---|---|
+| Automated tests | `python -m pytest` (metrics vs hand-calculated fixture, data quality, SQL constraints, pricing, MCP incl. a real stdio protocol test) | **76 passed** |
+| Data quality | `reports/data_quality_report.csv` | 48 post-cleaning checks: 0 FAIL, 2 WARN (documented) |
+| Cross-source validation | `reports/validation_report.csv`: Genie vs DuckDB SQL vs Databricks SQL vs Pandas vs MCP vs Excel | 170 checks (above) |
+| Excel automation | `excel/`: Power Query aggregation, SUMIFS metrics, PivotTables, VBA `RunAll` executed in Excel | **47 / 47 Excel checks PASS** |
+| Databricks pipeline | Serverless Job (PySpark -> Delta, reporting layer, validation task) | 3 tasks SUCCESS; 38 / 38 in-cloud checks PASS |
+| Databricks Genie | 10 questions + 1 follow-up via Conversation API; raw responses in `genie/responses/` | see table above |
+| MCP | Claude Code -> Databricks-managed Genie MCP -> local `validate_analytical_result` tool (`docs/evidence/`) | 2025 loss ratio 0.679941, independent check PASS |
+| AI/BI dashboard | Created and published via API; each of the 13 data widgets' queries executed on the warehouse | Values equal validated figures |
+| Reproducibility | Full regeneration from seed | Identical key figures |
 
 ## Architecture
 
@@ -51,7 +68,9 @@ flowchart LR
     F --> G[Genie space] --> H[Managed Genie MCP]
     C --> I[Local read-only MCP server]
     H & I --> J[Claude Code]
-    C & F & G & I --> K[Independent validation<br/>170 checks]
+    F --> L[AI/BI dashboard]
+    B --> X[Excel: Power Query, PivotTables, VBA]
+    C & F & G & I & X --> K[Independent validation<br/>170 checks]
 ```
 
 More: [docs/architecture.md](docs/architecture.md) (ERD, resources, cleanup) · [docs/methodology.md](docs/methodology.md)
@@ -74,11 +93,11 @@ src/            generate_data, clean_data, build_database, calculate_metrics, pr
                 validate_results, charts, generate_report, redact, dbx
 sql/            create_tables, analytical_views, insurance_metrics, validation_queries
 databricks/     notebooks (ingest, reporting layer, validation) + setup.py (SDK: upload, job)
+                dashboard/ (AI/BI dashboard definition + builder)
 genie/          build_space, run_questions, configuration, business_definitions, analytical_prompts,
                 generated_queries/, responses/, validation_results.csv
-databricks/dashboard/  AI/BI dashboard definition + builder
 excel/          Power Query/VBA workbook, builder, exported validation values
-powerbi/        DAX measures + build guide (report not built)
+powerbi/        DAX measures + build guide only (no Power BI report was built)
 mcp/            server.py, tools.py, databricks_auth_header.py, configure_claude.py, setup.md
 notebooks/      01 EDA & data quality · 02 portfolio performance · 03 risk segmentation (GLM) · 04 pricing scenarios
 tests/          metrics, data quality, SQL, pricing, MCP (incl. real stdio protocol test)
@@ -119,8 +138,9 @@ frequency is higher than real-world homeowners experience; Genie answers are one
 
 ## How AI was used
 
-Claude Code built the code under the owner's direction. Every output was verified by tests, independent implementations
-and manual exercises. Full account: [docs/ai_usage_log.md](docs/ai_usage_log.md) · errors and fixes:
+Claude Code wrote the code under the owner's direction. Its output was checked by the automated tests, independent
+implementations and cross-source validation above; manual exercises for the owner are in
+[docs/manual_validation_exercises.md](docs/manual_validation_exercises.md). Full account: [docs/ai_usage_log.md](docs/ai_usage_log.md) · errors and fixes:
 [docs/development_log.md](docs/development_log.md).
 
 License: MIT.

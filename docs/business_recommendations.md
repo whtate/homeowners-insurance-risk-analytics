@@ -80,7 +80,7 @@ With *illustrative* elasticities, total premium changes by less than 1% for any 
 
 **Recommendation:** any rate action needs a proper indication: trend, development, expense and catastrophe loads,
 credibility, and regulatory filing. The scenario tool only shows the mechanical sensitivity, plus the point that a 7%
-severity trend offsets most of a 5% increase.
+severity trend more than offsets a 5% increase (modeled 69.3% vs 68.0% today); about 7% is needed just to hold the loss ratio flat.
 
 ## 7. Data and reporting
 

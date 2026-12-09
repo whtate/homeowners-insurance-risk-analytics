@@ -37,7 +37,7 @@ force reached 21,385 at December 2025.
    10 years of roof age** (95% CI 14% to 23%). Frame construction runs at 74% vs masonry at 61%.
 5. **Retention depends on payment plan.** Escrow 90.3%, annual pay 86.3%, monthly installments 82.9%.
 6. **Rate need depends on trend.** Holding everything else constant, a 5% premium increase moves the 2025 modeled loss
-   ratio from 68.0% to 64.8%. A 7% severity trend would absorb most of that change.
+   ratio from 68.0% to 64.8%. With a 7% severity trend the same increase gives 69.3% (worse than today); about 7% is needed to hold 68.0%.
 
 ## Recommended next steps (for investigation, not decisions)
 
@@ -52,7 +52,7 @@ force reached 21,385 at December 2025.
 ## How the numbers were checked
 
 Every figure was reproduced by independent methods: Pandas, SQL on base tables in DuckDB and Databricks, and MCP tools.
-Databricks Genie was evaluated on 10 business questions. Its arithmetic was correct in all 153 checked values. It made one
+Databricks Genie was evaluated on 10 business questions. Its arithmetic was correct in all 152 computed values checked. It made one
 narrative error (Q5) and three interpretation problems: a silent change of period, a missing immaturity caveat, and
 conclusions from cells with a single claim. Details: [`validation_report.csv`](validation_report.csv), [`../genie/configuration.md`](../genie/configuration.md).
 

@@ -179,7 +179,7 @@ by_state.pivot(index="state", columns="name", values="modeled_loss_ratio")[["Cur
 ("code", """grid = pd.DataFrame({f"sev {s:+.0%}": {f"rate {r:+.0%}": P.run_scenario(base, P.Scenario("g", premium_rate_change=r, severity_change=s))["modeled_loss_ratio"]
                      for r in (-0.05, 0, 0.05, 0.10, 0.15)} for s in (0, 0.05, 0.07, 0.10)})
 grid.style.format("{:.1%}").background_gradient(cmap="Blues", axis=None)"""),
-("md", "Read: if severity keeps rising about 7% a year (a generator assumption visible in the data), a 5% rate increase leaves the modeled loss ratio roughly flat. Rate need depends on trend, not only the current loss ratio."),
+("md", "Read: with a 7% severity increase (the trend assumed in the generator), a 5% rate increase is not enough - the modeled loss ratio rises to about 69.3% vs 68.0% today; roughly 7% is needed just to hold it flat. Rate need depends on trend, not only the current loss ratio."),
 ],
 }
 
