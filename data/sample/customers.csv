@@ -1,0 +1,301 @@
+customer_id,customer_age_band,payment_plan,acquisition_channel,prior_insurance,customer_since
+C0000004,65+,Escrow,Agent,True,1988-12-25
+C0000089,35-49,Escrow,Direct Online,True,2003-01-18
+C0000214,50-64,Monthly Installments,Agent,True,2007-03-01
+C0000337,18-34,Escrow,Agent,True,2009-06-28
+C0000352,65+,Monthly Installments,Direct Online,True,2009-08-23
+C0000436,18-34,Annual Pay,Agent,True,2010-08-25
+C0000743,18-34,Monthly Installments,Direct Online,True,2013-07-06
+C0000774,65+,Escrow,Agent,True,2013-09-17
+C0000782,35-49,Escrow,Agent,False,2013-10-12
+C0000787,18-34,Monthly Installments,Agent,True,2013-10-21
+C0000823,18-34,Annual Pay,Direct Online,True,2013-12-25
+C0000870,65+,Escrow,Direct Online,True,2014-04-04
+C0000894,50-64,Escrow,Direct Online,True,2014-05-23
+C0001021,50-64,Annual Pay,Partner Referral,True,2015-02-20
+C0001213,65+,Escrow,Direct Online,False,2016-02-06
+C0001281,35-49,Escrow,Partner Referral,True,2016-04-30
+C0001420,18-34,Annual Pay,Direct Online,True,2016-10-02
+C0001450,18-34,Escrow,Agent,True,2016-11-11
+C0001451,18-34,Annual Pay,Agent,True,2016-11-12
+C0001485,65+,Monthly Installments,Direct Online,False,2016-12-18
+C0001504,50-64,Escrow,Agent,True,2017-01-04
+C0001676,35-49,Annual Pay,Agent,True,2017-07-05
+C0001740,65+,Monthly Installments,Agent,True,2017-09-13
+C0001789,18-34,Annual Pay,Direct Online,True,2017-11-05
+C0001908,50-64,Annual Pay,Direct Online,True,2018-03-13
+C0002003,50-64,Escrow,Partner Referral,True,2018-05-31
+C0002006,18-34,Annual Pay,Agent,True,2018-06-04
+C0002017,65+,Monthly Installments,Direct Online,True,2018-06-12
+C0002084,35-49,Escrow,Direct Online,True,2018-07-30
+C0002086,35-49,Monthly Installments,Partner Referral,True,2018-08-01
+C0002091,18-34,Monthly Installments,Agent,True,2018-08-05
+C0002181,18-34,Monthly Installments,Direct Online,True,2018-10-28
+C0002199,65+,Escrow,Direct Online,True,2018-11-20
+C0002216,65+,Escrow,Agent,True,2018-12-03
+C0002513,35-49,Escrow,Direct Online,True,2019-07-15
+C0002645,65+,Escrow,Direct Online,True,2019-10-23
+C0002650,35-49,Annual Pay,Direct Online,True,2019-10-26
+C0002732,18-34,Escrow,Agent,True,2019-12-25
+C0002800,50-64,Escrow,Partner Referral,True,2020-01-31
+C0002843,35-49,Escrow,Agent,True,2020-02-26
+C0002929,65+,Annual Pay,Direct Online,True,2020-04-19
+C0002956,18-34,Escrow,Agent,True,2020-05-10
+C0003033,65+,Escrow,Partner Referral,True,2020-06-16
+C0003104,65+,Monthly Installments,Direct Online,True,2020-07-28
+C0003165,50-64,Annual Pay,Direct Online,True,2020-08-30
+C0003373,50-64,Escrow,Direct Online,False,2021-01-05
+C0003676,35-49,Escrow,Agent,True,2021-05-26
+C0003822,50-64,Escrow,Direct Online,False,2021-08-05
+C0003901,50-64,Monthly Installments,Direct Online,True,2021-09-12
+C0003903,35-49,Escrow,Direct Online,True,2021-09-13
+C0003936,50-64,Monthly Installments,Direct Online,True,2021-09-26
+C0004241,18-34,Monthly Installments,Direct Online,True,2022-02-13
+C0004328,35-49,Escrow,Partner Referral,True,2022-03-15
+C0004450,50-64,Escrow,Direct Online,True,2022-04-30
+C0004599,35-49,Escrow,Agent,False,2022-06-21
+C0004638,18-34,Escrow,Direct Online,True,2022-07-10
+C0004687,50-64,Escrow,Direct Online,True,2022-07-30
+C0004692,35-49,Escrow,Agent,True,2022-08-01
+C0005085,18-34,Escrow,Direct Online,True,2022-12-26
+C0005270,65+,Monthly Installments,Partner Referral,True,2023-02-24
+C0005358,50-64,Escrow,Direct Online,True,2023-03-29
+C0005772,18-34,Annual Pay,Direct Online,True,2023-08-15
+C0006007,35-49,Escrow,Direct Online,True,2023-10-31
+C0006091,35-49,Monthly Installments,Direct Online,True,2023-12-01
+C0006098,50-64,Monthly Installments,Direct Online,True,2023-12-03
+C0006130,35-49,Escrow,Partner Referral,True,2023-12-08
+C0006197,50-64,Escrow,Agent,True,2023-12-31
+C0006315,35-49,Monthly Installments,Agent,True,2024-01-19
+C0006351,35-49,Escrow,Direct Online,True,2024-01-22
+C0006451,50-64,Escrow,Direct Online,True,2024-01-29
+C0006514,50-64,Monthly Installments,Direct Online,True,2024-02-02
+C0006533,35-49,Monthly Installments,Direct Online,True,2024-02-03
+C0006554,50-64,Monthly Installments,Direct Online,True,2024-02-04
+C0006569,50-64,Escrow,Direct Online,True,2024-02-05
+C0006679,18-34,Annual Pay,Direct Online,True,2024-02-12
+C0006684,35-49,Monthly Installments,Direct Online,True,2024-02-12
+C0006723,18-34,Escrow,Partner Referral,True,2024-02-15
+C0006832,35-49,Escrow,Agent,True,2024-02-21
+C0006926,50-64,Monthly Installments,Agent,True,2024-02-27
+C0007071,35-49,Escrow,Agent,True,2024-03-07
+C0007175,65+,Escrow,Agent,True,2024-03-12
+C0007262,50-64,Annual Pay,Direct Online,True,2024-03-16
+C0007353,50-64,Escrow,Direct Online,True,2024-03-21
+C0007374,65+,Escrow,Agent,False,2024-03-21
+C0007383,50-64,Escrow,Direct Online,True,2024-03-22
+C0007580,18-34,Escrow,Partner Referral,True,2024-04-02
+C0007664,35-49,Monthly Installments,Agent,True,2024-04-06
+C0007767,35-49,Annual Pay,Direct Online,False,2024-04-11
+C0007910,35-49,Escrow,Agent,True,2024-04-17
+C0007912,35-49,Escrow,Direct Online,True,2024-04-17
+C0008133,65+,Monthly Installments,Direct Online,True,2024-04-27
+C0008185,50-64,Escrow,Direct Online,True,2024-04-29
+C0008284,50-64,Annual Pay,Direct Online,True,2024-05-03
+C0008290,50-64,Annual Pay,Direct Online,True,2024-05-03
+C0008323,50-64,Monthly Installments,Direct Online,True,2024-05-04
+C0008338,65+,Escrow,Partner Referral,True,2024-05-05
+C0008472,18-34,Escrow,Partner Referral,True,2024-05-10
+C0008516,35-49,Annual Pay,Direct Online,True,2024-05-12
+C0008549,35-49,Monthly Installments,Direct Online,True,2024-05-13
+C0008592,65+,Annual Pay,Partner Referral,True,2024-05-14
+C0008638,65+,Monthly Installments,Direct Online,True,2024-05-16
+C0008744,50-64,Escrow,Direct Online,False,2024-05-20
+C0009148,35-49,Escrow,Agent,True,2024-06-04
+C0009157,50-64,Annual Pay,Direct Online,True,2024-06-05
+C0009487,18-34,Escrow,Agent,True,2024-06-17
+C0009628,50-64,Annual Pay,Partner Referral,False,2024-06-22
+C0009629,65+,Escrow,Agent,True,2024-06-22
+C0009830,50-64,Monthly Installments,Partner Referral,True,2024-06-30
+C0010069,50-64,Monthly Installments,Partner Referral,True,2024-07-08
+C0010088,18-34,Annual Pay,Direct Online,False,2024-07-09
+C0010179,50-64,Escrow,Agent,True,2024-07-12
+C0010189,35-49,Monthly Installments,Partner Referral,True,2024-07-12
+C0010335,65+,Annual Pay,Direct Online,True,2024-07-18
+C0010455,65+,Monthly Installments,Agent,True,2024-07-23
+C0010499,65+,Annual Pay,Agent,True,2024-07-24
+C0010604,50-64,Escrow,Direct Online,True,2024-07-29
+C0010610,50-64,Monthly Installments,Direct Online,True,2024-07-29
+C0010643,18-34,Annual Pay,Agent,True,2024-07-30
+C0010645,50-64,Escrow,Direct Online,True,2024-07-30
+C0010650,50-64,Monthly Installments,Partner Referral,True,2024-07-30
+C0010667,50-64,Escrow,Agent,True,2024-07-31
+C0010756,35-49,Monthly Installments,Partner Referral,False,2024-08-03
+C0010939,18-34,Annual Pay,Partner Referral,True,2024-08-10
+C0011010,50-64,Annual Pay,Direct Online,False,2024-08-13
+C0011015,35-49,Monthly Installments,Agent,True,2024-08-13
+C0011028,50-64,Escrow,Partner Referral,False,2024-08-14
+C0011048,35-49,Monthly Installments,Direct Online,True,2024-08-14
+C0011083,18-34,Monthly Installments,Direct Online,True,2024-08-16
+C0011161,18-34,Escrow,Agent,True,2024-08-19
+C0011245,18-34,Annual Pay,Agent,True,2024-08-22
+C0011347,35-49,Annual Pay,Direct Online,True,2024-08-26
+C0011356,35-49,Annual Pay,Agent,True,2024-08-27
+C0011477,35-49,Escrow,Agent,True,2024-09-01
+C0011811,35-49,Annual Pay,Direct Online,True,2024-09-15
+C0011820,50-64,Escrow,Partner Referral,True,2024-09-15
+C0012068,35-49,Escrow,Agent,True,2024-09-26
+C0012147,35-49,Escrow,Direct Online,True,2024-09-30
+C0012218,50-64,Annual Pay,Agent,True,2024-10-03
+C0012219,50-64,Escrow,Direct Online,True,2024-10-03
+C0012253,18-34,Escrow,Agent,True,2024-10-05
+C0012369,35-49,Escrow,Direct Online,True,2024-10-11
+C0012493,18-34,Monthly Installments,Agent,True,2024-10-16
+C0012500,50-64,Escrow,Partner Referral,True,2024-10-16
+C0012509,35-49,Escrow,Direct Online,True,2024-10-17
+C0012603,18-34,Escrow,Partner Referral,True,2024-10-21
+C0012685,50-64,Escrow,Partner Referral,True,2024-10-25
+C0012704,18-34,Escrow,Partner Referral,True,2024-10-26
+C0012715,35-49,Annual Pay,Direct Online,True,2024-10-26
+C0013164,65+,Escrow,Direct Online,True,2024-11-18
+C0013243,18-34,Escrow,Direct Online,True,2024-11-22
+C0013439,18-34,Escrow,Partner Referral,True,2024-12-02
+C0013449,50-64,Escrow,Direct Online,True,2024-12-02
+C0013569,65+,Annual Pay,Direct Online,True,2024-12-08
+C0013651,18-34,Escrow,Direct Online,False,2024-12-12
+C0013725,35-49,Escrow,Direct Online,True,2024-12-16
+C0013880,35-49,Annual Pay,Direct Online,True,2024-12-24
+C0013911,50-64,Escrow,Agent,True,2024-12-25
+C0013930,35-49,Escrow,Agent,True,2024-12-26
+C0013995,18-34,Annual Pay,Direct Online,True,2024-12-29
+C0014068,50-64,Escrow,Direct Online,True,2025-01-02
+C0014117,35-49,Escrow,Direct Online,True,2025-01-04
+C0014122,35-49,Annual Pay,Direct Online,True,2025-01-04
+C0014127,50-64,Monthly Installments,Direct Online,True,2025-01-04
+C0014213,18-34,Annual Pay,Direct Online,True,2025-01-09
+C0014501,35-49,Escrow,Direct Online,False,2025-01-25
+C0014536,35-49,Annual Pay,Direct Online,True,2025-01-26
+C0014636,18-34,Escrow,Agent,True,2025-01-30
+C0014801,50-64,Escrow,Agent,True,2025-02-07
+C0014932,50-64,Annual Pay,Agent,True,2025-02-14
+C0015040,50-64,Annual Pay,Agent,False,2025-02-20
+C0015061,18-34,Monthly Installments,Direct Online,True,2025-02-20
+C0015071,50-64,Monthly Installments,Direct Online,True,2025-02-21
+C0015084,50-64,Monthly Installments,Agent,True,2025-02-21
+C0015184,65+,Escrow,Direct Online,True,2025-02-25
+C0015300,65+,Escrow,Agent,True,2025-03-01
+C0015492,18-34,Monthly Installments,Direct Online,True,2025-03-09
+C0015682,65+,Escrow,Direct Online,True,2025-03-17
+C0015705,18-34,Escrow,Direct Online,True,2025-03-18
+C0015730,35-49,Monthly Installments,Direct Online,True,2025-03-19
+C0015863,18-34,Monthly Installments,Direct Online,True,2025-03-24
+C0015894,50-64,Annual Pay,Partner Referral,True,2025-03-25
+C0015906,35-49,Annual Pay,Direct Online,True,2025-03-26
+C0016147,50-64,Annual Pay,Direct Online,True,2025-04-04
+C0016214,65+,Monthly Installments,Agent,False,2025-04-06
+C0016325,35-49,Escrow,Direct Online,True,2025-04-10
+C0016401,50-64,Annual Pay,Partner Referral,True,2025-04-12
+C0016456,50-64,Monthly Installments,Agent,True,2025-04-14
+C0016474,65+,Monthly Installments,Agent,True,2025-04-15
+C0016611,50-64,Escrow,Agent,True,2025-04-19
+C0016790,35-49,Monthly Installments,Direct Online,True,2025-04-25
+C0016894,65+,Escrow,Agent,True,2025-04-29
+C0016943,35-49,Annual Pay,Agent,True,2025-04-30
+C0017030,35-49,Escrow,Direct Online,True,2025-05-02
+C0017042,50-64,Escrow,Direct Online,True,2025-05-02
+C0017064,35-49,Monthly Installments,Agent,True,2025-05-03
+C0017073,50-64,Monthly Installments,Direct Online,True,2025-05-03
+C0017135,65+,Monthly Installments,Direct Online,True,2025-05-05
+C0017152,35-49,Annual Pay,Agent,True,2025-05-06
+C0017217,35-49,Annual Pay,Agent,True,2025-05-07
+C0017329,50-64,Annual Pay,Partner Referral,True,2025-05-11
+C0017498,35-49,Escrow,Agent,True,2025-05-17
+C0017562,65+,Escrow,Direct Online,True,2025-05-19
+C0017782,35-49,Escrow,Agent,True,2025-05-25
+C0017876,18-34,Escrow,Agent,True,2025-05-28
+C0017888,35-49,Escrow,Partner Referral,True,2025-05-28
+C0018088,65+,Escrow,Direct Online,True,2025-06-03
+C0018149,18-34,Escrow,Agent,True,2025-06-04
+C0018208,35-49,Escrow,Direct Online,True,2025-06-06
+C0018219,18-34,Escrow,Direct Online,True,2025-06-06
+C0018364,35-49,Escrow,Agent,True,2025-06-11
+C0018397,18-34,Escrow,Direct Online,True,2025-06-12
+C0018441,65+,Monthly Installments,Agent,True,2025-06-13
+C0018509,18-34,Annual Pay,Direct Online,True,2025-06-15
+C0018566,18-34,Monthly Installments,Agent,False,2025-06-17
+C0018718,65+,Escrow,Direct Online,True,2025-06-21
+C0018852,50-64,Annual Pay,Partner Referral,True,2025-06-24
+C0019065,65+,Escrow,Partner Referral,True,2025-06-30
+C0019151,35-49,Escrow,Agent,True,2025-07-02
+C0019160,50-64,Annual Pay,Direct Online,True,2025-07-02
+C0019229,50-64,Annual Pay,Direct Online,True,2025-07-04
+C0019253,18-34,Escrow,Direct Online,True,2025-07-05
+C0019308,35-49,Escrow,Direct Online,True,2025-07-07
+C0019315,50-64,Escrow,Agent,True,2025-07-07
+C0019514,18-34,Annual Pay,Direct Online,True,2025-07-13
+C0019526,65+,Annual Pay,Partner Referral,True,2025-07-13
+C0019591,65+,Escrow,Direct Online,True,2025-07-15
+C0019595,65+,Escrow,Agent,True,2025-07-15
+C0019709,35-49,Escrow,Agent,True,2025-07-18
+C0019822,35-49,Escrow,Direct Online,True,2025-07-21
+C0019898,65+,Monthly Installments,Direct Online,True,2025-07-24
+C0020105,35-49,Escrow,Partner Referral,True,2025-07-31
+C0020138,50-64,Escrow,Agent,False,2025-08-01
+C0020214,65+,Escrow,Direct Online,True,2025-08-03
+C0020338,35-49,Escrow,Direct Online,True,2025-08-06
+C0020343,50-64,Monthly Installments,Agent,True,2025-08-06
+C0020420,18-34,Monthly Installments,Direct Online,True,2025-08-09
+C0020450,50-64,Monthly Installments,Direct Online,True,2025-08-10
+C0020465,35-49,Annual Pay,Direct Online,True,2025-08-11
+C0020505,65+,Monthly Installments,Direct Online,True,2025-08-12
+C0020563,18-34,Escrow,Agent,True,2025-08-14
+C0020715,50-64,Annual Pay,Direct Online,True,2025-08-18
+C0020781,35-49,Escrow,Agent,True,2025-08-20
+C0020815,50-64,Escrow,Direct Online,True,2025-08-21
+C0020843,35-49,Annual Pay,Agent,True,2025-08-22
+C0021303,65+,Escrow,Partner Referral,True,2025-09-05
+C0021420,18-34,Escrow,Agent,True,2025-09-09
+C0021424,50-64,Monthly Installments,Agent,True,2025-09-09
+C0021451,18-34,Escrow,Partner Referral,True,2025-09-10
+C0021492,50-64,Escrow,Agent,True,2025-09-12
+C0021521,50-64,Annual Pay,Agent,True,2025-09-13
+C0021545,65+,Escrow,Direct Online,True,2025-09-14
+C0021582,18-34,Monthly Installments,Agent,False,2025-09-15
+C0021609,65+,Escrow,Direct Online,True,2025-09-16
+C0021654,50-64,Annual Pay,Partner Referral,True,2025-09-17
+C0021697,35-49,Monthly Installments,Agent,True,2025-09-18
+C0021698,65+,Annual Pay,Direct Online,True,2025-09-19
+C0021802,50-64,Annual Pay,Agent,True,2025-09-21
+C0021817,50-64,Annual Pay,Partner Referral,True,2025-09-22
+C0021963,18-34,Monthly Installments,Direct Online,True,2025-09-26
+C0022021,50-64,Escrow,Direct Online,True,2025-09-28
+C0022075,50-64,Annual Pay,Agent,False,2025-09-30
+C0022083,50-64,Monthly Installments,Direct Online,True,2025-09-30
+C0022371,35-49,Monthly Installments,Agent,True,2025-10-09
+C0022408,35-49,Annual Pay,Agent,True,2025-10-10
+C0022441,65+,Monthly Installments,Direct Online,True,2025-10-11
+C0022462,18-34,Annual Pay,Direct Online,True,2025-10-12
+C0022484,65+,Monthly Installments,Agent,True,2025-10-12
+C0022566,50-64,Escrow,Agent,True,2025-10-15
+C0022583,50-64,Escrow,Agent,True,2025-10-16
+C0022794,35-49,Monthly Installments,Direct Online,True,2025-10-23
+C0022988,35-49,Escrow,Partner Referral,True,2025-10-30
+C0023092,35-49,Monthly Installments,Partner Referral,True,2025-11-03
+C0023143,18-34,Monthly Installments,Partner Referral,True,2025-11-05
+C0023147,50-64,Escrow,Direct Online,True,2025-11-05
+C0023216,35-49,Escrow,Direct Online,True,2025-11-07
+C0023239,65+,Escrow,Direct Online,False,2025-11-08
+C0023315,35-49,Annual Pay,Partner Referral,True,2025-11-11
+C0023408,35-49,Annual Pay,Partner Referral,True,2025-11-14
+C0023559,50-64,Escrow,Agent,True,2025-11-20
+C0023767,50-64,Escrow,Direct Online,True,2025-11-28
+C0023792,35-49,Monthly Installments,Direct Online,True,2025-11-29
+C0023803,50-64,Monthly Installments,Partner Referral,True,2025-11-29
+C0023833,50-64,Annual Pay,Agent,True,2025-12-01
+C0023864,18-34,Escrow,Agent,True,2025-12-02
+C0023920,18-34,Escrow,Direct Online,True,2025-12-04
+C0023939,35-49,Monthly Installments,Partner Referral,True,2025-12-05
+C0024032,50-64,Escrow,Direct Online,True,2025-12-09
+C0024285,35-49,Monthly Installments,Direct Online,True,2025-12-18
+C0024304,18-34,Monthly Installments,Agent,True,2025-12-19
+C0024315,18-34,Escrow,Agent,True,2025-12-19
+C0024369,35-49,Annual Pay,Direct Online,True,2025-12-21
+C0024481,18-34,Annual Pay,Direct Online,True,2025-12-26
+C0024535,50-64,Escrow,Direct Online,False,2025-12-28
+C0024556,50-64,Monthly Installments,Direct Online,True,2025-12-29
+C0024559,50-64,Escrow,Agent,True,2025-12-29
+C0024580,65+,Monthly Installments,Direct Online,True,2025-12-29
+C0024668,35-49,Escrow,Agent,True,2025-12-31
+C0024739,35-49,Annual Pay,Direct Online,False,2025-12-31
+C0024810,50-64,Escrow,Direct Online,True,2025-12-31
+C0024824,35-49,Escrow,Direct Online,True,2025-12-31

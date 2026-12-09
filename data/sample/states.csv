@@ -1,0 +1,11 @@
+state_code,state_name,region,coastal_state
+FL,Florida,Southeast,True
+LA,Louisiana,Gulf South,True
+TX,Texas,South Central,True
+SC,South Carolina,Southeast,True
+GA,Georgia,Southeast,True
+NC,North Carolina,Southeast,True
+AL,Alabama,Gulf South,True
+MS,Mississippi,Gulf South,True
+AZ,Arizona,Southwest,False
+TN,Tennessee,South Central,False
