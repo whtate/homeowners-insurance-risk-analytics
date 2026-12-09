@@ -98,7 +98,7 @@ def growth_vs_loss_ratio(scorecard: pd.DataFrame, portfolio_lr: float, portfolio
     ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0))
     ax.set_xlabel("Written premium growth, 2025 vs 2024")
     ax.set_ylabel("Loss ratio, Jan 2024 - Dec 2025")
-    ax.set_title("Growth vs. loss ratio by state (lower-right = profitable growth candidates)")
+    ax.set_title("Growth vs. loss ratio by state (lower right = faster growth, lower loss ratio)")
     return _finish(fig, path)
 
 

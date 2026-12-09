@@ -80,3 +80,20 @@ def test_full_sql_view_totals_equal_base_tables():
     il_t = con.execute("SELECT SUM(incurred_loss) FROM claims").fetchone()[0]
     con.close()
     assert float(ep_v) == pytest.approx(float(ep_t)) and float(il_v) == pytest.approx(float(il_t))
+
+
+def _named_queries(path):
+    import re
+    text = path.read_text(encoding="utf-8")
+    return {b.splitlines()[0].strip(): b.split("\n", 1)[1].strip().rstrip(";")
+            for b in re.split(r"^-- name: ", text, flags=re.M)[1:]}
+
+
+def test_reusable_metric_queries_run_on_tiny_db(tiny_db):
+    from src import config as C
+    queries = _named_queries(C.SQL_DIR / "insurance_metrics.sql")
+    assert len(queries) == 10
+    for name, sql in queries.items():
+        tiny_db.execute(sql).fetchall()   # every query parses and binds against the schema
+    lr = tiny_db.execute(queries["premium_change_scenarios_2025"]).fetchall()
+    assert len(lr) == 5
