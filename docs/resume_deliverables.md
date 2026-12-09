@@ -14,13 +14,14 @@ added only after they are built and verified; check `implementation_status.md` f
 - Configured Databricks Genie with formal metric definitions, join rules and benchmarks; independently validated 10 AI-generated analyses across 170 cross-source checks. Numbers were correct, but I caught 1 narrative error and 3 interpretation flaws (scope drift, invented thresholds, non-credible samples).
 - Built a read-only MCP server (13 governed metric tools) and connected Claude Code to Databricks' managed Genie MCP with OAuth, so an AI agent's answer could be validated in the same workflow.
 - Identified catastrophe-driven loss ratios (LA 141%, MS 112%) with adverse-selection signals, and roof age as a key frequency driver (Poisson GLM: +18% per 10 years, 95% CI 14-23%), and translated them into hedged, prioritized recommendations.
+- Built an Excel workbook (Power Query over 325k exposure rows, PivotTables, VBA automation) and a Databricks AI/BI dashboard; the Excel results matched SQL and Python on all 47 cross-checks.
 - Modeled premium-change scenarios with documented assumptions and exclusions, showing that a 7% severity trend offsets most of a 5% rate increase.
 
 ## Skills line
 
 Python (pandas, NumPy, statsmodels, matplotlib), SQL (window functions, CTEs, constraints), DuckDB, Databricks (Unity Catalog,
 Delta, PySpark, SQL warehouse, Jobs, Genie, managed MCP), Model Context Protocol, Claude Code, Jupyter, pytest, Git/GitHub.
-*(Phase 2, only if completed: Excel Power Query / PivotTables / VBA, Databricks AI/BI dashboards, Power BI.)*
+Excel (Power Query, PivotTables, VBA), Databricks AI/BI dashboards. *(Power BI: not built - do not list.)*
 
 ## LinkedIn / portfolio summary (short)
 

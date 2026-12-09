@@ -103,8 +103,8 @@ Florida as meeting "growth > 70%" with 69.6% growth. Q4: it silently restricted 
 from cells with one claim. Q3: it omitted the immaturity caveat. So I validate the framing and narrative, not just the arithmetic.
 
 **19. How did you validate Genie independently?**
-Five sources: base-table SQL in DuckDB (Genie used views), the same SQL on Databricks, Pandas computed from definitions,
-the MCP tools, and hand-calculated test fixtures (an Excel workbook is planned as a further source). Tolerances: 1e-6 on ratios, one cent on dollars. 170 checks are
+Six sources: base-table SQL in DuckDB (Genie used views), the same SQL on Databricks, Pandas computed from definitions,
+the MCP tools, an Excel workbook (Power Query aggregation + SUMIFS; 47 checks, all PASS), and hand-calculated test fixtures. Tolerances: 1e-6 on ratios, one cent on dollars. 170 checks are
 recorded in `reports/validation_report.csv`.
 
 **20. What is MCP and why use it here?**
@@ -121,7 +121,7 @@ and offers no free-form SQL. Captured evidence was redacted for user ids and loc
 **22. How much did you rely on Claude Code, and how do you know the code is right?**
 Claude Code wrote most of the code under my direction. Correctness rests on 76 automated tests (including a hand-calculated
 fixture), 48 data checks, 170 cross-source validation checks, a reproducibility check, and my own manual exercises. The
-development log lists 15 real errors found and fixed, including a silent string truncation that made retention exactly 100%.
+development log lists 20 real errors found and fixed, including a silent string truncation that made retention exactly 100%.
 
 ## Business communication
 

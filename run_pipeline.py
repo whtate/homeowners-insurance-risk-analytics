@@ -4,6 +4,7 @@ Usage:
     python run_pipeline.py                 # local only: generate -> clean -> database -> metrics -> report -> tests
     python run_pipeline.py --databricks    # also upload to Databricks and run the job
     python run_pipeline.py --validate      # also re-run validation against captured Genie results (needs Databricks)
+    python run_pipeline.py --excel         # also rebuild the Excel workbook (Windows + desktop Excel)
 """
 from __future__ import annotations
 
@@ -33,9 +34,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--databricks", action="store_true")
     ap.add_argument("--validate", action="store_true")
+    ap.add_argument("--excel", action="store_true")
     args = ap.parse_args()
     for name, cmd in STEPS:
         run(name, cmd)
+    if args.excel:
+        run("Excel feed", [PY, "-m", "src.export_excel_feed"])
+        run("Excel workbook", [PY, "excel/build_workbook.py"])
     if args.databricks:
         run("Databricks upload + job", [PY, "databricks/setup.py"])
     if args.validate:

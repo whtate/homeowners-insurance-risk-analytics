@@ -79,7 +79,7 @@ Excluded: expenses, LAE, reinsurance, catastrophe load, IBNR, trend, regulation,
 
 See [`ai_usage_log.md`](ai_usage_log.md) and [`reports/validation_report.csv`](../reports/validation_report.csv).
 
-Independent sources compared: Genie; validation SQL on DuckDB, written against **base tables** rather than the views Genie used; the same SQL on Databricks; Pandas computed from the definitions; the MCP tools; and Excel (Phase 2 - the report has an `excel` column that is empty until the workbook is built).
+Independent sources compared: Genie; validation SQL on DuckDB, written against **base tables** rather than the views Genie used; the same SQL on Databricks; Pandas computed from the definitions; the MCP tools; and Excel (Power Query + worksheet formulas over raw-grain CSVs; 47 checks).
 
 Tolerances are 1e-6 for ratios (Genie rounds to 6 decimals) and $0.01 for amounts.
 

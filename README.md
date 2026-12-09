@@ -33,7 +33,7 @@ independent implementations (170 checks):
 
 | Outcome | Detail |
 |---|---|
-| **Arithmetic: 153 / 153 Genie values correct** | Matched base-table SQL (DuckDB and Databricks), Pandas and MCP tools |
+| **Arithmetic: 153 / 153 Genie values correct** | Matched base-table SQL (DuckDB and Databricks), Pandas, MCP tools and an Excel workbook (47 Excel checks) |
 | **1 FAIL (Q5)** | Narrative invented thresholds (LR < 60%, growth > 70%), then listed FL with 69.6% growth as meeting them |
 | **3 FLAGs** | Q3: no immaturity caveat · Q4: silently restricted to 2025 · Q6: conclusions from single-claim cells |
 | Q10 | Asked for clarification on a vague question; correct after explicit criteria |
@@ -64,6 +64,7 @@ More: [docs/architecture.md](docs/architecture.md) (ERD, resources, cleanup) · 
 | Database | DuckDB (enforced constraints), portable SQL views |
 | Cloud | Databricks Free Edition: Unity Catalog, volumes, Delta, PySpark, serverless SQL warehouse, Jobs, SDK |
 | AI | Databricks Genie (Conversation API, managed MCP), Claude Code, Model Context Protocol (Python SDK 2.3) |
+| BI | Databricks AI/BI dashboard (API-built, published); Excel (Power Query, PivotTables, SUMIFS, VBA) |
 | Quality | pytest (76 tests), cross-source validation framework, data-quality checks |
 
 ## Repository layout
@@ -75,6 +76,9 @@ sql/            create_tables, analytical_views, insurance_metrics, validation_q
 databricks/     notebooks (ingest, reporting layer, validation) + setup.py (SDK: upload, job)
 genie/          build_space, run_questions, configuration, business_definitions, analytical_prompts,
                 generated_queries/, responses/, validation_results.csv
+databricks/dashboard/  AI/BI dashboard definition + builder
+excel/          Power Query/VBA workbook, builder, exported validation values
+powerbi/        DAX measures + build guide (report not built)
 mcp/            server.py, tools.py, databricks_auth_header.py, configure_claude.py, setup.md
 notebooks/      01 EDA & data quality · 02 portfolio performance · 03 risk segmentation (GLM) · 04 pricing scenarios
 tests/          metrics, data quality, SQL, pricing, MCP (incl. real stdio protocol test)

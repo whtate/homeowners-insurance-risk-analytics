@@ -10,7 +10,7 @@ responsible AI-assisted analysis: AI output was treated as a draft to verify, ne
 | Environment | Inspected Python, Git, gh, SSH, Databricks CLI/profile, warehouses, catalogs, Genie, MCP, Excel, Power BI | Results recorded in `development_log.md`. No credentials were read; the existing CLI profile was used. |
 | Research | Read official docs (Genie Conversation API / serialized space; Databricks managed MCP; Claude Code MCP config) before implementing; inspected installed SDKs (MCP 2.x API change) | APIs were confirmed against a live example (starter Genie space) and by reading the stored configuration back after creation |
 | Code | Wrote the generator, cleaning, SQL, Pandas engine, Databricks notebooks and setup, Genie builder and runner, MCP server, validation framework, tests, notebooks, report | 75 automated tests; 48 data checks; 170 validation checks; full regeneration reproduces identical key figures |
-| Debugging | 15 real errors diagnosed and fixed (see `development_log.md`) | Each fix re-tested |
+| Debugging | 20 real errors diagnosed and fixed (see `development_log.md`) | Each fix re-tested |
 | Docs | Drafted all documentation | Every number in docs comes from generated outputs (`reports/key_figures.json`, CSVs); drafting errors were caught in review and corrected against the data (development log #11, #13-15) |
 
 **Prompt structure** used for the project: a role, objective and constraints brief (phased priorities, security rules,
@@ -50,7 +50,7 @@ period choice, invented thresholds, small samples, and narrative text that did n
 | Same SQL on Databricks | Confirms the cloud load matches local data |
 | `src/calculate_metrics.py` (Pandas) | Separate implementation from the definitions on the cleaned Parquet files (no SQL) |
 | `mcp/tools.py` | The governed tool layer (SQL views + Pandas) |
-| Excel workbook | Formulas and PivotTables in a separate tool (Phase 2) |
+| Excel workbook | Power Query aggregates raw-grain CSVs and SUMIFS formulas compute every ratio (47 checks, all PASS) |
 | Hand-calculated test fixtures | `tests/conftest.py`: a tiny dataset with expected values worked out by hand |
 
 Checks covered: totals, ratios, denominators, reporting periods, duplicates, joins / double counting (fan-out, transactions),

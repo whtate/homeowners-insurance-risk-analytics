@@ -14,6 +14,8 @@ validated. **All data is synthetic.** Windows, Python 3.13 venv at `.venv`.
 .\.venv\Scripts\python.exe genie\build_space.py          # create/update Genie space
 .\.venv\Scripts\python.exe genie\run_questions.py        # ask Genie, capture responses (auto-redacted)
 .\.venv\Scripts\python.exe -m src.validate_results       # cross-source validation (add --offline to skip Databricks)
+.\.venv\Scripts\python.exe databricks\dashboard\build_dashboard.py --verify   # AI/BI dashboard
+.\.venv\Scripts\python.exe run_pipeline.py --excel       # also rebuild the Excel workbook (COM)
 .\.venv\Scripts\python.exe notebooks\build_notebooks.py  # regenerate notebook sources, then nbconvert --execute
 ```
 

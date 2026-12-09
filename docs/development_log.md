@@ -14,7 +14,7 @@ build session on 2026-12-09 (Claude Code, Opus 5.5, with the repository owner re
 | Databricks workspace | Free Edition; catalogs `system`, `samples`, `workspace`; 1 SQL warehouse ("Serverless Starter Warehouse", 2X-Small, serverless) |
 | Genie | Available (starter "Bakehouse" space existed); CLI `genie` command group and REST API available |
 | Databricks-managed MCP | Genie and SQL endpoints both respond (verified with JSON-RPC `initialize` / `tools/list`) |
-| Excel | Desktop Excel 16.0 available through COM automation |
+| Excel | Desktop Excel 16.0 available through COM automation; "Trust access to the VBA project object model" already enabled (not changed) |
 | Power BI | Power BI Desktop (Microsoft Store app 2.159) installed |
 | Claude Code MCP | Only the claude.ai Docs connector was configured globally; it was left unchanged |
 
@@ -37,6 +37,11 @@ build session on 2026-12-09 (Claude Code, Opus 5.5, with the repository owner re
 | 13 | Recommendations said geographic score "75+ runs at 101%" | Written from memory; actual bands top out at 70+ | Replaced with measured 89.4% (70+) vs 62.3% (<30) | `perf_by_geo_risk.csv` |
 | 14 | Methodology and interview prep listed Excel as a validation source | Excel workbook not yet built (Phase 2); validation report has 0 Excel checks | Reworded as planned | `validation_report.csv` excel column |
 | 15 | Scatter chart title said "profitable growth candidates" | Loss ratio before expenses is not profitability | Retitled "faster growth, lower loss ratio" | regenerated PNG |
+| 16 | Power Query: `Parquet.Document matches no exports` | This Excel build has no Parquet connector | `src/export_excel_feed.py` converts the cleaned Parquet to CSV (no aggregation) | Queries load |
+| 17 | Power Query: `Formula.Firewall ... rebuild this data combination` | A query both read a file and referenced other queries | One `raw*` query per file; combining queries reference only queries | Workbook builds |
+| 18 | Saved workbook contained the local folder path (`x15ac:absPath` in workbook.xml) | Excel records the save location | Build strips the element post-save; the data folder is a parameter set by the macro at refresh time | Unzip + grep scan; workbook reopens and RunAll reproduces identical values |
+| 19 | Worksheets created in reverse order | pywin32 ignored the `After=` keyword in `Worksheets.Add` | Pass it positionally | Sheet order checked on reopen |
+| 20 | Dashboard verifier: ``COUNT(`*`)`` unresolved | Dashboard field syntax is not plain SQL | Verifier translates it to `COUNT(*)`; the dashboard itself was unaffected | 13 widget queries return validated values |
 
 ## Notable decisions
 

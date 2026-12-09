@@ -33,16 +33,16 @@ Last updated: 2026-12-09.
 | Owner manual review of Phase 1 | ⏳ | owner |
 | Manual validation exercises | ⏳ | `docs/manual_validation_exercises.md` |
 | ChatGPT independent review | ⏳ | prompt in `docs/ai_usage_log.md` §5; results recorded only after it is done |
-| Private GitHub repository created & pushed | ⏳ | needs owner approval. Note: SSH key is passphrase-protected with no agent; push needs `ssh-add` by the owner or HTTPS via gh |
+| Private GitHub repository created & pushed | ✅ | `whtate/homeowners-insurance-risk-analytics` (private), pushed over SSH via the Windows OpenSSH agent (configured by the owner) |
 | Repository made public | ⏳ | needs separate owner approval |
 
 ## Phase 2 (enhancements)
 
 | Item | Status | Notes |
 |---|---|---|
-| Databricks AI/BI dashboard | ➕ | planned via Lakeview API |
-| Excel workbook (Power Query, PivotTables, formulas, VBA) | ➕ | Excel 16 available via COM; will feed the `excel` column of the validation report (currently 0 checks) |
-| Power BI | ➕ | Desktop installed; only what is actually built will be claimed |
+| Databricks AI/BI dashboard | ✅ (visual check ⏳) | Created and published via API; all 13 widget queries verified on the warehouse; browser rendering to be checked by the owner. `databricks/dashboard/` |
+| Excel workbook (Power Query, PivotTables, formulas, VBA) | ✅ | `excel/homeowners_risk_analytics.xlsm`; 14 queries, 2 PivotTables, VBA RunAll executed; **47/47 validation checks PASS** |
+| Power BI | ⛔ not built | DAX measures + build guide in `powerbi/`; the GUI build could not be automated reliably. Not claimed. |
 | Scheduled Databricks job | ✅ (paused) | weekly schedule exists, paused to conserve Free Edition quota |
 | Additional statistics (Poisson GLM) | ✅ | notebook 03 |
 | Severity GLM / overdispersion alternatives | ➕ | documented next step |

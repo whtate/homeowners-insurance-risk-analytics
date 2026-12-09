@@ -88,6 +88,7 @@ term-level written premium or renewal outcomes without duplicating policy rows. 
 | Workspace folder | `/Workspace/Users/<you>/hoins_risk_analytics` (notebooks, Genie space, dashboard) |
 | Job | `hoins_risk_analytics_pipeline` (serverless; weekly schedule created **PAUSED** to conserve Free Edition quota) |
 | Genie space | "Homeowners Insurance Risk Analytics (Synthetic)" |
+| AI/BI dashboard | "Homeowners Insurance Risk Analytics (Synthetic)" (published, no embedded credentials) |
 | SQL warehouse | existing "Serverless Starter Warehouse" (not created by this project) |
 
 No billable or classic compute resources were created.
@@ -96,6 +97,7 @@ No billable or classic compute resources were created.
 
 ```powershell
 databricks jobs delete <job_id> -p kin-portfolio
+databricks lakeview trash $(Get-Content databricks\dashboard\dashboard_id.txt) -p kin-portfolio
 databricks genie trash-space $(Get-Content genie\space_id.txt) -p kin-portfolio
 databricks schemas delete workspace.hoins_risk_analytics --force -p kin-portfolio   # drops tables, views, volume
 databricks workspace delete /Workspace/Users/<you>/hoins_risk_analytics --recursive -p kin-portfolio
