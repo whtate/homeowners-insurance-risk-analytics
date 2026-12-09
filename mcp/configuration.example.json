@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "insurance-analytics": {
+      "type": "stdio",
+      "command": "<ABSOLUTE_PROJECT_PATH>/.venv/Scripts/python.exe",
+      "args": ["<ABSOLUTE_PROJECT_PATH>/mcp/server.py"]
+    },
+    "databricks-genie": {
+      "type": "http",
+      "url": "https://<YOUR_WORKSPACE_HOST>/api/2.0/mcp/genie/<GENIE_SPACE_ID>",
+      "headersHelper": "\"<ABSOLUTE_PROJECT_PATH>/.venv/Scripts/python.exe\" \"<ABSOLUTE_PROJECT_PATH>/mcp/databricks_auth_header.py\""
+    }
+  }
+}
