@@ -2,7 +2,7 @@
 
 **"Homeowners Insurance Risk Analytics (Synthetic)"**: a published Lakeview (AI/BI) dashboard in the project's workspace
 folder, built entirely through the API by `build_dashboard.py`. The definition is in `hoins_risk_analytics.lvdash.json`
-(exported-dashboard format) and the id in `dashboard_id.txt`.
+(exported-dashboard format). The id is saved locally in `dashboard_id.txt` (git-ignored) so re-runs update the same dashboard.
 
 ```powershell
 .\.venv\Scripts\python.exe databricks\dashboard\build_dashboard.py --verify   # create/update, publish, run every widget query

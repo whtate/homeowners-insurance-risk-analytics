@@ -1,6 +1,6 @@
 # Portfolio Performance Report (automated)
 
-Generated 2026-12-09T20:09:10+00:00 by `python -m src.generate_report`. **Synthetic data.** Window 2024-01-01 to 2025-12-31;
+Generated 2026-12-09T20:16:00+00:00 by `python -m src.generate_report`. **Synthetic data.** Window 2024-01-01 to 2025-12-31;
 losses on an accident-period basis, valued 2025-12-31 (case incurred, no IBNR).
 
 ## Portfolio KPIs
