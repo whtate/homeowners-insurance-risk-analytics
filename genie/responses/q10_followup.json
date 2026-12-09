@@ -1,0 +1,120 @@
+{
+ "n": 10,
+ "question": "Use states. Favorable means a 24-month loss ratio below the portfolio loss ratio and a non-catastrophe loss ratio below the portfolio non-catastrophe loss ratio; then rank those states by 2025 vs 2024 written premium growth and also show retention rate and quote-to-bind rate.",
+ "asked_at_utc": "2026-12-09T19:10:04+00:00",
+ "status": "COMPLETED",
+ "conversation_id": "01f1f40391da13e78489f8c9f9fb676b",
+ "message_id": "01f1f404272719abbcaa861b0488b10e",
+ "text": [
+  "Two states meet the criteria for favorable markets, with both having a 24-month loss ratio and non-catastrophe loss ratio below the portfolio average. Ranked by 2025 vs 2024 written premium growth, **NC** leads with a growth of 72.8%, followed by **FL** at 69.6%. Retention rates and quote-to-bind rates for these states are:\n- **NC**: retention rate 91.5%, quote-to-bind rate 15.2%\n- **FL**: retention rate 85.4%, quote-to-bind rate 18.5%",
+  "Would you prefer to see the same analysis but ranked by retention rate or quote-to-bind rate instead of written premium growth?"
+ ],
+ "queries": [
+  {
+   "sql": "WITH portfolio AS (\n  SELECT \n    try_divide(SUM(incurred_loss),NULLIF(SUM(earned_premium), 0)) AS portfolio_loss_ratio,\n    try_divide((SUM(incurred_loss) - SUM(cat_incurred_loss)),NULLIF(SUM(earned_premium), 0)) AS portfolio_non_cat_loss_ratio\n  FROM `workspace`.`hoins_risk_analytics`.`v_state_scorecard`\n)\nSELECT s.state,\n       s.loss_ratio,\n       s.non_cat_loss_ratio,\n       s.written_premium_growth_yoy AS written_premium_growth,\n       s.retention_rate,\n       s.quote_to_bind_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_state_scorecard` s\nJOIN portfolio p\n  ON s.loss_ratio < p.portfolio_loss_ratio\n  AND s.non_cat_loss_ratio < p.portfolio_non_cat_loss_ratio\nWHERE s.loss_ratio IS NOT NULL\n  AND s.non_cat_loss_ratio IS NOT NULL\n  AND s.written_premium_growth_yoy IS NOT NULL\n  AND s.retention_rate IS NOT NULL\n  AND s.quote_to_bind_rate IS NOT NULL\nORDER BY s.written_premium_growth_yoy DESC",
+   "description": "You want to see states that have a favorable performance compared to the overall portfolio, defined as having a 24-month loss ratio and non-catastrophe loss ratio both below the portfolio averages. For these states, you want to view their loss ratios, year-over-year written premium growth from 2024 to 2025, retention rates, and quote-to-bind rates, ranked by their premium growth.",
+   "attachment_id": "01f1f4042b6415349b5a49c01f041612",
+   "result": {
+    "columns": [
+     "state",
+     "loss_ratio",
+     "non_cat_loss_ratio",
+     "written_premium_growth",
+     "retention_rate",
+     "quote_to_bind_rate"
+    ],
+    "rows": [
+     [
+      "NC",
+      "0.533986",
+      "0.351792",
+      "0.7276382316238",
+      "0.9152063312605992",
+      "0.15186220578952114"
+     ],
+     [
+      "FL",
+      "0.501004",
+      "0.233279",
+      "0.6962070046969",
+      "0.8544554455445544",
+      "0.1850494922226507"
+     ]
+    ],
+    "row_count": 2
+   }
+  }
+ ],
+ "error": null,
+ "raw_message": {
+  "attachments": [
+   {
+    "attachment_id": "01f1f4042b6415349b5a49c01f041612",
+    "query": {
+     "description": "You want to see states that have a favorable performance compared to the overall portfolio, defined as having a 24-month loss ratio and non-catastrophe loss ratio both below the portfolio averages. For these states, you want to view their loss ratios, year-over-year written premium growth from 2024 to 2025, retention rates, and quote-to-bind rates, ranked by their premium growth.",
+     "query": "WITH portfolio AS (\n  SELECT \n    try_divide(SUM(incurred_loss),NULLIF(SUM(earned_premium), 0)) AS portfolio_loss_ratio,\n    try_divide((SUM(incurred_loss) - SUM(cat_incurred_loss)),NULLIF(SUM(earned_premium), 0)) AS portfolio_non_cat_loss_ratio\n  FROM `workspace`.`hoins_risk_analytics`.`v_state_scorecard`\n)\nSELECT s.state,\n       s.loss_ratio,\n       s.non_cat_loss_ratio,\n       s.written_premium_growth_yoy AS written_premium_growth,\n       s.retention_rate,\n       s.quote_to_bind_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_state_scorecard` s\nJOIN portfolio p\n  ON s.loss_ratio < p.portfolio_loss_ratio\n  AND s.non_cat_loss_ratio < p.portfolio_non_cat_loss_ratio\nWHERE s.loss_ratio IS NOT NULL\n  AND s.non_cat_loss_ratio IS NOT NULL\n  AND s.written_premium_growth_yoy IS NOT NULL\n  AND s.retention_rate IS NOT NULL\n  AND s.quote_to_bind_rate IS NOT NULL\nORDER BY s.written_premium_growth_yoy DESC",
+     "query_result_metadata": {
+      "row_count": 2
+     },
+     "statement_id": "01f1f404-2b70-1693-92e0-383c750687c0",
+     "thoughts": [
+      {
+       "content": "You want to see states that have a favorable performance compared to the overall portfolio, defined as having a 24-month loss ratio and non-catastrophe loss ratio both below the portfolio averages. For these states, you want to view their loss ratios, year-over-year written premium growth from 2024 to 2025, retention rates, and quote-to-bind rates, ranked by their premium growth.",
+       "thought_type": "THOUGHT_TYPE_DESCRIPTION"
+      },
+      {
+       "content": "- workspace.hoins_risk_analytics.v_state_scorecard",
+       "thought_type": "THOUGHT_TYPE_DATA_SOURCING"
+      },
+      {
+       "content": "- Calculate the portfolio-wide loss ratio and non-catastrophe loss ratio as benchmarks.\n- Identify states with both loss ratios below these portfolio benchmarks.\n- For these states, retrieve their loss ratio, non-catastrophe loss ratio, written premium growth from 2024 to 2025, retention rate, and quote-to-bind rate.\n- Filter out any states with missing values in these metrics.\n- Rank the resulting states by their written premium growth in descending order.",
+       "thought_type": "THOUGHT_TYPE_STEPS"
+      }
+     ]
+    }
+   },
+   {
+    "attachment_id": "01f1f4042ca813cc8918246a27d44960",
+    "suggested_questions": {
+     "questions": [
+      "What is the overall portfolio loss ratio and non-catastrophe loss ratio for the 24-month period?",
+      "Which states have the highest retention rates and quote-to-bind rates in 2025?",
+      "Can you provide the 2025 vs 2024 written premium growth by state along with their loss ratios?"
+     ]
+    }
+   },
+   {
+    "text": {
+     "content": "Two states meet the criteria for favorable markets, with both having a 24-month loss ratio and non-catastrophe loss ratio below the portfolio average. Ranked by 2025 vs 2024 written premium growth, **NC** leads with a growth of 72.8%, followed by **FL** at 69.6%. Retention rates and quote-to-bind rates for these states are:\n- **NC**: retention rate 91.5%, quote-to-bind rate 15.2%\n- **FL**: retention rate 85.4%, quote-to-bind rate 18.5%",
+     "purpose": "TEXT_ATTACHMENT_PURPOSE_ANSWER"
+    }
+   },
+   {
+    "attachment_id": "01f1f4042fed17418a15f74319e2d38f",
+    "text": {
+     "content": "Would you prefer to see the same analysis but ranked by retention rate or quote-to-bind rate instead of written premium growth?",
+     "purpose": "FOLLOW_UP_QUESTION"
+    }
+   },
+   {
+    "attachment_id": "01f1f4042ff1124fbe0256556b994b80",
+    "viz": {
+     "query_attachment_id": "01f1f4042b6415349b5a49c01f041612"
+    }
+   }
+  ],
+  "content": "Use states. Favorable means a 24-month loss ratio below the portfolio loss ratio and a non-catastrophe loss ratio below the portfolio non-catastrophe loss ratio; then rank those states by 2025 vs 2024 written premium growth and also show retention rate and quote-to-bind rate.",
+  "conversation_id": "01f1f40391da13e78489f8c9f9fb676b",
+  "created_timestamp": 1796843409912,
+  "id": "01f1f404272719abbcaa861b0488b10e",
+  "last_updated_timestamp": 1796843429651,
+  "message_id": "01f1f404272719abbcaa861b0488b10e",
+  "query_result": {
+   "row_count": 2,
+   "statement_id": "01f1f404-2b70-1693-92e0-383c750687c0"
+  },
+  "space_id": "01f1f4030cf5192e9e412769e15bab82",
+  "status": "COMPLETED",
+  "user_id": "REDACTED"
+ }
+}

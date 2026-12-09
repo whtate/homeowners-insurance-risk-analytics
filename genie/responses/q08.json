@@ -1,0 +1,384 @@
+{
+ "n": 8,
+ "question": "Which customer segments demonstrate strong retention?",
+ "asked_at_utc": "2026-12-09T19:05:15+00:00",
+ "status": "COMPLETED",
+ "conversation_id": "01f1f4037a2a1eb38bfe471811995fcb",
+ "message_id": "01f1f4037a3d1c7583bdab3391121e18",
+ "text": [
+  "Customer segments with the **strongest retention rates** include older customers (age 65+) using the **Escrow payment plan** across Direct Online, Agent, and Partner Referral channels. Notable data points include:\n- **Direct Online, 65+, Escrow:** 93.6% retention (899 renewed out of 960 up for renewal)\n- **Agent, 50-64, Escrow:** 92.1% retention (864/938)\n- **Partner Referral, 65+, Escrow:** 91.8% retention (256/279)\n- **Agent, 65+, Escrow:** 91.4% retention (592/648)\n- **Partner Referral, 35-49, Escrow:** 91.3% retention (419/459)\n\nRetention rates are highest among older customers and those using Escrow payment plans, regardless of acquisition channel."
+ ],
+ "queries": [
+  {
+   "sql": "SELECT acquisition_channel, customer_age_band, payment_plan, COUNT(*) AS terms_up_for_renewal, SUM(is_renewed) AS renewed_terms, try_divide(SUM(is_renewed),COUNT(*)) AS retention_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_renewal_outcomes`\nWHERE acquisition_channel IS NOT NULL AND customer_age_band IS NOT NULL AND payment_plan IS NOT NULL\nGROUP BY acquisition_channel, customer_age_band, payment_plan\nORDER BY retention_rate DESC",
+   "description": "You want to see the retention rate for customer segments defined by acquisition channel, customer age band, and payment plan.",
+   "attachment_id": "01f1f4037dfb1379895dc9d6e103e424",
+   "result": {
+    "columns": [
+     "acquisition_channel",
+     "customer_age_band",
+     "payment_plan",
+     "terms_up_for_renewal",
+     "renewed_terms",
+     "retention_rate"
+    ],
+    "rows": [
+     [
+      "Direct Online",
+      "65+",
+      "Escrow",
+      "960",
+      "899",
+      "0.9364583333333333"
+     ],
+     [
+      "Agent",
+      "50-64",
+      "Escrow",
+      "938",
+      "864",
+      "0.9211087420042644"
+     ],
+     [
+      "Partner Referral",
+      "65+",
+      "Escrow",
+      "279",
+      "256",
+      "0.9175627240143369"
+     ],
+     [
+      "Agent",
+      "65+",
+      "Escrow",
+      "648",
+      "592",
+      "0.9135802469135802"
+     ],
+     [
+      "Partner Referral",
+      "35-49",
+      "Escrow",
+      "459",
+      "419",
+      "0.9128540305010894"
+     ],
+     [
+      "Direct Online",
+      "50-64",
+      "Escrow",
+      "1559",
+      "1421",
+      "0.9114817190506735"
+     ],
+     [
+      "Partner Referral",
+      "50-64",
+      "Annual Pay",
+      "224",
+      "203",
+      "0.90625"
+     ],
+     [
+      "Direct Online",
+      "35-49",
+      "Escrow",
+      "1602",
+      "1442",
+      "0.9001248439450686"
+     ],
+     [
+      "Agent",
+      "35-49",
+      "Escrow",
+      "1054",
+      "945",
+      "0.896584440227704"
+     ],
+     [
+      "Partner Referral",
+      "50-64",
+      "Escrow",
+      "381",
+      "341",
+      "0.89501312335958"
+     ],
+     [
+      "Direct Online",
+      "65+",
+      "Annual Pay",
+      "438",
+      "391",
+      "0.8926940639269406"
+     ],
+     [
+      "Partner Referral",
+      "65+",
+      "Annual Pay",
+      "155",
+      "137",
+      "0.8838709677419355"
+     ],
+     [
+      "Agent",
+      "65+",
+      "Annual Pay",
+      "291",
+      "257",
+      "0.8831615120274914"
+     ],
+     [
+      "Agent",
+      "35-49",
+      "Annual Pay",
+      "507",
+      "444",
+      "0.8757396449704142"
+     ],
+     [
+      "Partner Referral",
+      "35-49",
+      "Annual Pay",
+      "214",
+      "187",
+      "0.8738317757009346"
+     ],
+     [
+      "Direct Online",
+      "35-49",
+      "Annual Pay",
+      "728",
+      "636",
+      "0.8736263736263736"
+     ],
+     [
+      "Direct Online",
+      "65+",
+      "Monthly Installments",
+      "531",
+      "462",
+      "0.8700564971751412"
+     ],
+     [
+      "Direct Online",
+      "50-64",
+      "Annual Pay",
+      "749",
+      "650",
+      "0.8678237650200267"
+     ],
+     [
+      "Agent",
+      "50-64",
+      "Annual Pay",
+      "411",
+      "355",
+      "0.8637469586374696"
+     ],
+     [
+      "Partner Referral",
+      "50-64",
+      "Monthly Installments",
+      "219",
+      "189",
+      "0.863013698630137"
+     ],
+     [
+      "Direct Online",
+      "18-34",
+      "Escrow",
+      "838",
+      "721",
+      "0.860381861575179"
+     ],
+     [
+      "Agent",
+      "18-34",
+      "Escrow",
+      "493",
+      "424",
+      "0.8600405679513184"
+     ],
+     [
+      "Agent",
+      "50-64",
+      "Monthly Installments",
+      "461",
+      "396",
+      "0.8590021691973969"
+     ],
+     [
+      "Partner Referral",
+      "18-34",
+      "Escrow",
+      "234",
+      "201",
+      "0.8589743589743589"
+     ],
+     [
+      "Partner Referral",
+      "65+",
+      "Monthly Installments",
+      "140",
+      "120",
+      "0.8571428571428571"
+     ],
+     [
+      "Agent",
+      "65+",
+      "Monthly Installments",
+      "319",
+      "273",
+      "0.8557993730407524"
+     ],
+     [
+      "Direct Online",
+      "50-64",
+      "Monthly Installments",
+      "751",
+      "633",
+      "0.8428761651131824"
+     ],
+     [
+      "Partner Referral",
+      "35-49",
+      "Monthly Installments",
+      "190",
+      "160",
+      "0.8421052631578947"
+     ],
+     [
+      "Agent",
+      "35-49",
+      "Monthly Installments",
+      "503",
+      "411",
+      "0.8170974155069582"
+     ],
+     [
+      "Direct Online",
+      "35-49",
+      "Monthly Installments",
+      "742",
+      "606",
+      "0.816711590296496"
+     ],
+     [
+      "Direct Online",
+      "18-34",
+      "Annual Pay",
+      "454",
+      "365",
+      "0.8039647577092511"
+     ],
+     [
+      "Agent",
+      "18-34",
+      "Annual Pay",
+      "260",
+      "207",
+      "0.7961538461538461"
+     ],
+     [
+      "Partner Referral",
+      "18-34",
+      "Annual Pay",
+      "101",
+      "78",
+      "0.7722772277227723"
+     ],
+     [
+      "Direct Online",
+      "18-34",
+      "Monthly Installments",
+      "425",
+      "328",
+      "0.7717647058823529"
+     ],
+     [
+      "Agent",
+      "18-34",
+      "Monthly Installments",
+      "273",
+      "206",
+      "0.7545787545787546"
+     ],
+     [
+      "Partner Referral",
+      "18-34",
+      "Monthly Installments",
+      "85",
+      "64",
+      "0.7529411764705882"
+     ]
+    ],
+    "row_count": 36
+   }
+  }
+ ],
+ "error": null,
+ "raw_message": {
+  "attachments": [
+   {
+    "attachment_id": "01f1f4037dfb1379895dc9d6e103e424",
+    "query": {
+     "description": "You want to see the retention rate for customer segments defined by acquisition channel, customer age band, and payment plan.",
+     "query": "SELECT acquisition_channel, customer_age_band, payment_plan, COUNT(*) AS terms_up_for_renewal, SUM(is_renewed) AS renewed_terms, try_divide(SUM(is_renewed),COUNT(*)) AS retention_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_renewal_outcomes`\nWHERE acquisition_channel IS NOT NULL AND customer_age_band IS NOT NULL AND payment_plan IS NOT NULL\nGROUP BY acquisition_channel, customer_age_band, payment_plan\nORDER BY retention_rate DESC",
+     "query_result_metadata": {
+      "row_count": 36
+     },
+     "statement_id": "01f1f403-7e05-1d66-9bc3-27a23289feb5",
+     "thoughts": [
+      {
+       "content": "You want to see the retention rate for customer segments defined by acquisition channel, customer age band, and payment plan.",
+       "thought_type": "THOUGHT_TYPE_DESCRIPTION"
+      },
+      {
+       "content": "- workspace.hoins_risk_analytics.v_renewal_outcomes",
+       "thought_type": "THOUGHT_TYPE_DATA_SOURCING"
+      },
+      {
+       "content": "- Group renewal terms by acquisition channel, customer age band, and payment plan.\n- Count the total number of terms up for renewal and the number of renewed terms in each segment.\n- Calculate the retention rate as the ratio of renewed terms to terms up for renewal for each segment.\n- Order the results by retention rate in descending order to identify segments with the strongest retention.",
+       "thought_type": "THOUGHT_TYPE_STEPS"
+      }
+     ]
+    }
+   },
+   {
+    "attachment_id": "01f1f4037eef1dc883029870d0b49cd4",
+    "suggested_questions": {
+     "questions": [
+      "What is the retention rate by acquisition channel?",
+      "What is the retention rate by customer age band?",
+      "What is the retention rate by payment plan?"
+     ]
+    }
+   },
+   {
+    "text": {
+     "content": "Customer segments with the **strongest retention rates** include older customers (age 65+) using the **Escrow payment plan** across Direct Online, Agent, and Partner Referral channels. Notable data points include:\n- **Direct Online, 65+, Escrow:** 93.6% retention (899 renewed out of 960 up for renewal)\n- **Agent, 50-64, Escrow:** 92.1% retention (864/938)\n- **Partner Referral, 65+, Escrow:** 91.8% retention (256/279)\n- **Agent, 65+, Escrow:** 91.4% retention (592/648)\n- **Partner Referral, 35-49, Escrow:** 91.3% retention (419/459)\n\nRetention rates are highest among older customers and those using Escrow payment plans, regardless of acquisition channel.",
+     "purpose": "TEXT_ATTACHMENT_PURPOSE_ANSWER"
+    }
+   },
+   {
+    "attachment_id": "01f1f40380cb1e1daad8013612e0b91f",
+    "viz": {
+     "query_attachment_id": "01f1f4037dfb1379895dc9d6e103e424"
+    }
+   }
+  ],
+  "content": "Which customer segments demonstrate strong retention?",
+  "conversation_id": "01f1f4037a2a1eb38bfe471811995fcb",
+  "created_timestamp": 1796843119812,
+  "id": "01f1f4037a3d1c7583bdab3391121e18",
+  "last_updated_timestamp": 1796843137429,
+  "message_id": "01f1f4037a3d1c7583bdab3391121e18",
+  "query_result": {
+   "row_count": 36,
+   "statement_id": "01f1f403-7e05-1d66-9bc3-27a23289feb5"
+  },
+  "space_id": "01f1f4030cf5192e9e412769e15bab82",
+  "status": "COMPLETED",
+  "user_id": "REDACTED"
+ }
+}

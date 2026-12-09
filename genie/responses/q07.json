@@ -1,0 +1,154 @@
+{
+ "n": 7,
+ "question": "How do quote-to-bind conversion rates vary across states?",
+ "asked_at_utc": "2026-12-09T19:04:57+00:00",
+ "status": "COMPLETED",
+ "conversation_id": "01f1f4036fc119af8d74ddfa04978e1f",
+ "message_id": "01f1f4036fca167ca39e58f961a6a50f",
+ "text": [
+  "Quote-to-bind conversion rates vary by state, with the highest rate in **Louisiana (LA)** at **23.6%** (1,992 bound quotes out of 8,426), and the lowest in **Arizona (AZ)** at **13.2%** (1,168 bound quotes out of 8,856). The rates range from 13.2% to 23.6% across the 10 states shown, indicating notable differences in conversion performance by state.\nSome of the top and bottom values are:\n- **LA:** 23.6% (1,992/8,426)\n- **MS:** 22.9% (1,078/4,705)\n- **TX:** 21.6% (3,563/16,496)\n- **SC:** 14.9% (1,458/9,775)\n- **AZ:** 13.2% (1,168/8,856)"
+ ],
+ "queries": [
+  {
+   "sql": "SELECT `state`, COUNT(*) AS quotes, SUM(`is_bound`) AS bound_quotes, try_divide(SUM(`is_bound`),COUNT(*)) AS quote_to_bind_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_quote_conversion`\nWHERE `state` IS NOT NULL\nGROUP BY `state`\nORDER BY quote_to_bind_rate DESC",
+   "description": "You want to see how the quote-to-bind conversion rates differ by state.",
+   "attachment_id": "01f1f40372831a98aeb5173471a8f469",
+   "result": {
+    "columns": [
+     "state",
+     "quotes",
+     "bound_quotes",
+     "quote_to_bind_rate"
+    ],
+    "rows": [
+     [
+      "LA",
+      "8426",
+      "1992",
+      "0.23641110847377167"
+     ],
+     [
+      "MS",
+      "4705",
+      "1078",
+      "0.22911795961742826"
+     ],
+     [
+      "TN",
+      "10049",
+      "2201",
+      "0.21902676883271968"
+     ],
+     [
+      "TX",
+      "16496",
+      "3563",
+      "0.2159917555771096"
+     ],
+     [
+      "AL",
+      "6898",
+      "1329",
+      "0.19266454044650624"
+     ],
+     [
+      "FL",
+      "15558",
+      "2879",
+      "0.1850494922226507"
+     ],
+     [
+      "GA",
+      "8148",
+      "1362",
+      "0.16715758468335787"
+     ],
+     [
+      "NC",
+      "11089",
+      "1684",
+      "0.15186220578952114"
+     ],
+     [
+      "SC",
+      "9775",
+      "1458",
+      "0.14915601023017902"
+     ],
+     [
+      "AZ",
+      "8856",
+      "1168",
+      "0.13188798554652212"
+     ]
+    ],
+    "row_count": 10
+   }
+  }
+ ],
+ "error": null,
+ "raw_message": {
+  "attachments": [
+   {
+    "attachment_id": "01f1f40372831a98aeb5173471a8f469",
+    "query": {
+     "description": "You want to see how the quote-to-bind conversion rates differ by state.",
+     "query": "SELECT `state`, COUNT(*) AS quotes, SUM(`is_bound`) AS bound_quotes, try_divide(SUM(`is_bound`),COUNT(*)) AS quote_to_bind_rate\nFROM `workspace`.`hoins_risk_analytics`.`v_quote_conversion`\nWHERE `state` IS NOT NULL\nGROUP BY `state`\nORDER BY quote_to_bind_rate DESC",
+     "query_result_metadata": {
+      "row_count": 10
+     },
+     "statement_id": "01f1f403-7290-15f5-909b-90638e07de58",
+     "thoughts": [
+      {
+       "content": "You want to see how the quote-to-bind conversion rates differ by state.",
+       "thought_type": "THOUGHT_TYPE_DESCRIPTION"
+      },
+      {
+       "content": "- workspace.hoins_risk_analytics.v_quote_conversion",
+       "thought_type": "THOUGHT_TYPE_DATA_SOURCING"
+      },
+      {
+       "content": "- Count the total number of quotes issued in each state.\n- Sum the number of quotes that were bound in each state.\n- Calculate the quote-to-bind conversion rate as the ratio of bound quotes to total quotes for each state.\n- Present the results broken down by state and order them by the conversion rate from highest to lowest.",
+       "thought_type": "THOUGHT_TYPE_STEPS"
+      }
+     ]
+    }
+   },
+   {
+    "text": {
+     "content": "Quote-to-bind conversion rates vary by state, with the highest rate in **Louisiana (LA)** at **23.6%** (1,992 bound quotes out of 8,426), and the lowest in **Arizona (AZ)** at **13.2%** (1,168 bound quotes out of 8,856). The rates range from 13.2% to 23.6% across the 10 states shown, indicating notable differences in conversion performance by state.\nSome of the top and bottom values are:\n- **LA:** 23.6% (1,992/8,426)\n- **MS:** 22.9% (1,078/4,705)\n- **TX:** 21.6% (3,563/16,496)\n- **SC:** 14.9% (1,458/9,775)\n- **AZ:** 13.2% (1,168/8,856)",
+     "purpose": "TEXT_ATTACHMENT_PURPOSE_ANSWER"
+    }
+   },
+   {
+    "attachment_id": "01f1f403751f17d79b40896cb4a2d91f",
+    "viz": {
+     "query_attachment_id": "01f1f40372831a98aeb5173471a8f469"
+    }
+   },
+   {
+    "attachment_id": "01f1f403784b129896e0e994ecc3ee18",
+    "suggested_questions": {
+     "questions": [
+      "What is the quote-to-bind conversion rate by acquisition channel in 2025?",
+      "How do quote-to-bind conversion rates vary by risk segment across states?",
+      "What is the monthly trend of quote-to-bind conversion rates across all states?"
+     ]
+    }
+   }
+  ],
+  "content": "How do quote-to-bind conversion rates vary across states?",
+  "conversation_id": "01f1f4036fc119af8d74ddfa04978e1f",
+  "created_timestamp": 1796843102279,
+  "id": "01f1f4036fca167ca39e58f961a6a50f",
+  "last_updated_timestamp": 1796843116613,
+  "message_id": "01f1f4036fca167ca39e58f961a6a50f",
+  "query_result": {
+   "row_count": 10,
+   "statement_id": "01f1f403-7290-15f5-909b-90638e07de58"
+  },
+  "space_id": "01f1f4030cf5192e9e412769e15bab82",
+  "status": "COMPLETED",
+  "user_id": "REDACTED"
+ }
+}

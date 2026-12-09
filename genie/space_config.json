@@ -1,0 +1,656 @@
+{
+ "version": 2,
+ "config": {
+  "sample_questions": [
+   {
+    "id": "00000000000000000000000000000001",
+    "question": [
+     "What is the overall loss ratio for 2025?"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000002",
+    "question": [
+     "Show monthly loss ratio by state"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000003",
+    "question": [
+     "Which claim types drive the most incurred losses?"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000004",
+    "question": [
+     "What is the retention rate by state?"
+    ]
+   }
+  ]
+ },
+ "data_sources": {
+  "tables": [
+   {
+    "identifier": "workspace.hoins_risk_analytics.claims"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.customers"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.monthly_exposure"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.policies"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.policy_terms"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.quotes"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_claims_detail"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_monthly_performance",
+    "column_configs": [
+     {
+      "column_name": "cat_incurred_loss",
+      "description": [
+       "Incurred losses from catastrophe-coded claims."
+      ],
+      "synonyms": [
+       "catastrophe losses",
+       "cat losses"
+      ]
+     },
+     {
+      "column_name": "claim_count",
+      "description": [
+       "Claims excluding Closed Without Payment, by accident month."
+      ],
+      "synonyms": [
+       "claims",
+       "number of claims"
+      ]
+     },
+     {
+      "column_name": "earned_exposure",
+      "description": [
+       "Earned exposure in house-years. Denominator of claim frequency."
+      ],
+      "synonyms": [
+       "exposure",
+       "house years",
+       "earned house years"
+      ]
+     },
+     {
+      "column_name": "earned_premium",
+      "description": [
+       "Premium earned in the month (USD). Denominator of loss ratio."
+      ],
+      "synonyms": [
+       "EP",
+       "earned premiums"
+      ]
+     },
+     {
+      "column_name": "incurred_loss",
+      "description": [
+       "Incurred losses (paid + case reserves) for claims with accident date in the month."
+      ],
+      "synonyms": [
+       "incurred",
+       "losses",
+       "incurred losses"
+      ]
+     },
+     {
+      "column_name": "policies_in_force_month_end",
+      "description": [
+       "Policies active at month end."
+      ],
+      "synonyms": [
+       "PIF",
+       "policies in force",
+       "active policies"
+      ]
+     },
+     {
+      "column_name": "reporting_month",
+      "description": [
+       "First day of the reporting (accident) month."
+      ],
+      "synonyms": [
+       "month",
+       "period"
+      ]
+     },
+     {
+      "column_name": "risk_segment",
+      "description": [
+       "Underwriting tier: Preferred, Standard, Elevated, High Risk."
+      ],
+      "synonyms": [
+       "tier",
+       "segment"
+      ]
+     }
+    ]
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_policy_performance"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_quote_conversion"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_renewal_outcomes"
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_state_scorecard",
+    "column_configs": [
+     {
+      "column_name": "loss_ratio",
+      "description": [
+       "Incurred losses / earned premium over Jan 2024 - Dec 2025."
+      ],
+      "synonyms": [
+       "LR"
+      ]
+     },
+     {
+      "column_name": "policy_growth_yoy",
+      "description": [
+       "Policies in force Dec 2025 / Dec 2024 - 1."
+      ],
+      "synonyms": [
+       "PIF growth",
+       "policy growth"
+      ]
+     },
+     {
+      "column_name": "quote_to_bind_rate",
+      "description": [
+       "Bound quotes / all quotes."
+      ],
+      "synonyms": [
+       "conversion",
+       "close rate",
+       "bind rate"
+      ]
+     },
+     {
+      "column_name": "retention_rate",
+      "description": [
+       "Renewed terms / terms reaching a renewal decision."
+      ],
+      "synonyms": [
+       "renewal rate",
+       "retention"
+      ]
+     },
+     {
+      "column_name": "written_premium_growth_yoy",
+      "description": [
+       "Written premium 2025 / 2024 - 1."
+      ],
+      "synonyms": [
+       "premium growth"
+      ]
+     }
+    ]
+   },
+   {
+    "identifier": "workspace.hoins_risk_analytics.v_written_premium"
+   }
+  ]
+ },
+ "instructions": {
+  "text_instructions": [
+   {
+    "id": "00000000000000000000000000000005",
+    "content": [
+     "This space contains a SYNTHETIC homeowners insurance portfolio (fictional insurer, 10 US states, reporting window January 2024 - December 2025, claims valued as of 2025-12-31). Never present results as real market data.\n",
+     "\n",
+     "METRIC DEFINITIONS (compute every ratio as a ratio of sums, SUM(numerator) / SUM(denominator), over the same period and dimension; never average monthly, policy-level or state-level ratios):\n",
+     "- Earned premium = SUM(earned_premium) from v_monthly_performance or monthly_exposure, by reporting_month. Never use policies.annual_premium or written premium as earned premium.\n",
+     "- Written premium = SUM(written_premium) from v_written_premium / policy_terms, by term_effective_date.\n",
+     "- Incurred losses = SUM(incurred_loss) = paid_loss + outstanding_reserves, assigned to the period of claim_date (accident date).\n",
+     "- Loss ratio = incurred losses / earned premium. Show as a percentage.\n",
+     "- Earned exposure = SUM(earned_exposure), in house-years (one home insured for one year = 1.0).\n",
+     "- Claim count = number of claims excluding claim_status = 'Closed Without Payment'. Use SUM(claim_count) in v_monthly_performance or SUM(is_counted_claim) in v_claims_detail. Do not use COUNT(*) on claims.\n",
+     "- Claim frequency = claim count / earned exposure (claims per house-year; multiply by 100 for claims per 100 house-years).\n",
+     "- Claim severity = incurred losses / claim count.\n",
+     "- Quote-to-bind conversion = bound quotes / all quotes, by quote_date (v_quote_conversion: SUM(is_bound) / COUNT(*)).\n",
+     "- Retention rate = renewed terms / terms that reached a renewal decision, by term_expiration_date (v_renewal_outcomes: SUM(is_renewed) / COUNT(*)). Never compute retention from policies.renewal_status or policies.policy_status.\n",
+     "- Policies in force (PIF) = monthly_exposure rows with policy_status = 'Active' for a month (month-end count); v_monthly_performance.policies_in_force_month_end. Policy growth = PIF at 2025-12 / PIF at 2024-12 - 1.\n",
+     "- Premium growth = written premium 2025 / written premium 2024 - 1 unless the user asks for earned premium growth.\n",
+     "- Non-catastrophe loss ratio = (incurred_loss - cat_incurred_loss) / earned premium.\n",
+     "\n",
+     "JOIN RULES:\n",
+     "- Never join claims (or v_claims_detail) directly to monthly_exposure and then sum: each claim repeats once per exposure month and losses are overstated. Aggregate premium and claims separately to the same grain, then join. Prefer v_monthly_performance, which is already aggregated correctly by reporting_month, state and risk_segment.\n",
+     "- For property characteristics (construction type, roof age, property age, deductible, premium band, geographic risk) use v_policy_performance (one row per policy).\n",
+     "- Never join claim_transactions to claims and sum claim-level amounts.\n",
+     "\n",
+     "REPORTING PERIODS: \"2024\" and \"2025\" are calendar years on reporting_month (premium) and claim_date / accident_month (losses). \"Latest year\" or \"last 12 months\" means calendar 2025. Year-over-year comparisons are 2025 vs 2024. The most recent months are immature (claims not yet reported, open reserves): mention this when showing monthly trends that include late 2025.\n",
+     "\n",
+     "PRICING SCENARIOS: For a hypothetical premium change of x%, hold incurred losses and exposure constant and compute modeled loss ratio = incurred losses / (earned premium * (1 + x)). Say it is a simplified static calculation that ignores customer response (elasticity), expenses, reinsurance and regulation, and is not an actuarial rate indication.\n",
+     "\n",
+     "ANSWER STYLE: state the period and the denominator used, show the numerator and denominator alongside each ratio, and round ratios to one decimal place in percent."
+    ]
+   }
+  ],
+  "example_question_sqls": [
+   {
+    "id": "00000000000000000000000000000006",
+    "question": [
+     "What is the loss ratio by risk segment for 2025?"
+    ],
+    "sql": [
+     "SELECT risk_segment,\n",
+     "       SUM(earned_premium) AS earned_premium,\n",
+     "       SUM(incurred_loss) AS incurred_loss,\n",
+     "       SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS loss_ratio\n",
+     "FROM workspace.hoins_risk_analytics.v_monthly_performance\n",
+     "WHERE reporting_month BETWEEN DATE '2025-01-01' AND DATE '2025-12-01'\n",
+     "GROUP BY risk_segment\n",
+     "ORDER BY loss_ratio DESC"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000007",
+    "question": [
+     "Show monthly earned premium and policies in force for Texas"
+    ],
+    "sql": [
+     "SELECT reporting_month,\n",
+     "       SUM(earned_premium) AS earned_premium,\n",
+     "       SUM(policies_in_force_month_end) AS policies_in_force\n",
+     "FROM workspace.hoins_risk_analytics.v_monthly_performance\n",
+     "WHERE state = 'TX'\n",
+     "GROUP BY reporting_month\n",
+     "ORDER BY reporting_month"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000008",
+    "question": [
+     "What is claim frequency per 100 house-years by construction type?"
+    ],
+    "sql": [
+     "SELECT construction_type,\n",
+     "       SUM(claim_count) AS claim_count,\n",
+     "       SUM(earned_exposure) AS earned_exposure,\n",
+     "       100 * SUM(claim_count) / NULLIF(SUM(earned_exposure), 0) AS claims_per_100_house_years\n",
+     "FROM workspace.hoins_risk_analytics.v_policy_performance\n",
+     "GROUP BY construction_type\n",
+     "ORDER BY claims_per_100_house_years DESC"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000009",
+    "question": [
+     "What is the retention rate by payment plan?"
+    ],
+    "sql": [
+     "SELECT payment_plan,\n",
+     "       COUNT(*) AS terms_up_for_renewal,\n",
+     "       SUM(is_renewed) AS renewed_terms,\n",
+     "       SUM(is_renewed) / COUNT(*) AS retention_rate\n",
+     "FROM workspace.hoins_risk_analytics.v_renewal_outcomes\n",
+     "GROUP BY payment_plan\n",
+     "ORDER BY retention_rate DESC"
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000000a",
+    "question": [
+     "What is the quote-to-bind rate by acquisition channel in 2025?"
+    ],
+    "sql": [
+     "SELECT acquisition_channel,\n",
+     "       COUNT(*) AS quotes,\n",
+     "       SUM(is_bound) AS bound_quotes,\n",
+     "       SUM(is_bound) / COUNT(*) AS quote_to_bind_rate\n",
+     "FROM workspace.hoins_risk_analytics.v_quote_conversion\n",
+     "WHERE quote_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n",
+     "GROUP BY acquisition_channel\n",
+     "ORDER BY quote_to_bind_rate DESC"
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000000b",
+    "question": [
+     "What share of incurred losses came from catastrophe claims in each state?"
+    ],
+    "sql": [
+     "SELECT state,\n",
+     "       SUM(incurred_loss) AS incurred_loss,\n",
+     "       SUM(cat_incurred_loss) AS cat_incurred_loss,\n",
+     "       SUM(cat_incurred_loss) / NULLIF(SUM(incurred_loss), 0) AS cat_share_of_incurred,\n",
+     "       (SUM(incurred_loss) - SUM(cat_incurred_loss)) / NULLIF(SUM(earned_premium), 0) AS non_cat_loss_ratio\n",
+     "FROM workspace.hoins_risk_analytics.v_monthly_performance\n",
+     "GROUP BY state\n",
+     "ORDER BY cat_share_of_incurred DESC"
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000000c",
+    "question": [
+     "How did written premium change from 2024 to 2025 for new business versus renewals?"
+    ],
+    "sql": [
+     "SELECT business_type,\n",
+     "       SUM(CASE WHEN written_year = 2024 THEN written_premium ELSE 0 END) AS written_premium_2024,\n",
+     "       SUM(CASE WHEN written_year = 2025 THEN written_premium ELSE 0 END) AS written_premium_2025,\n",
+     "       SUM(CASE WHEN written_year = 2025 THEN written_premium ELSE 0 END)\n",
+     "         / NULLIF(SUM(CASE WHEN written_year = 2024 THEN written_premium ELSE 0 END), 0) - 1 AS growth\n",
+     "FROM workspace.hoins_risk_analytics.v_written_premium\n",
+     "GROUP BY business_type"
+    ]
+   }
+  ],
+  "join_specs": [
+   {
+    "id": "0000000000000000000000000000000d",
+    "left": {
+     "identifier": "workspace.hoins_risk_analytics.claims",
+     "alias": "claims"
+    },
+    "right": {
+     "identifier": "workspace.hoins_risk_analytics.policies",
+     "alias": "policies"
+    },
+    "sql": [
+     "`claims`.`policy_id` = `policies`.`policy_id`",
+     "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000000e",
+    "left": {
+     "identifier": "workspace.hoins_risk_analytics.monthly_exposure",
+     "alias": "monthly_exposure"
+    },
+    "right": {
+     "identifier": "workspace.hoins_risk_analytics.policies",
+     "alias": "policies"
+    },
+    "sql": [
+     "`monthly_exposure`.`policy_id` = `policies`.`policy_id`",
+     "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000000f",
+    "left": {
+     "identifier": "workspace.hoins_risk_analytics.policies",
+     "alias": "policies"
+    },
+    "right": {
+     "identifier": "workspace.hoins_risk_analytics.customers",
+     "alias": "customers"
+    },
+    "sql": [
+     "`policies`.`customer_id` = `customers`.`customer_id`",
+     "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000010",
+    "left": {
+     "identifier": "workspace.hoins_risk_analytics.policy_terms",
+     "alias": "policy_terms"
+    },
+    "right": {
+     "identifier": "workspace.hoins_risk_analytics.policies",
+     "alias": "policies"
+    },
+    "sql": [
+     "`policy_terms`.`policy_id` = `policies`.`policy_id`",
+     "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000011",
+    "left": {
+     "identifier": "workspace.hoins_risk_analytics.quotes",
+     "alias": "quotes"
+    },
+    "right": {
+     "identifier": "workspace.hoins_risk_analytics.policies",
+     "alias": "policies"
+    },
+    "sql": [
+     "`quotes`.`bound_policy_id` = `policies`.`policy_id`",
+     "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_ONE--"
+    ]
+   }
+  ],
+  "sql_snippets": {
+   "filters": [
+    {
+     "id": "00000000000000000000000000000015",
+     "display_name": "Calendar year 2025",
+     "sql": [
+      "v_monthly_performance.reporting_month BETWEEN DATE '2025-01-01' AND DATE '2025-12-01'"
+     ],
+     "synonyms": [
+      "latest year",
+      "last 12 months",
+      "2025"
+     ]
+    }
+   ],
+   "measures": [
+    {
+     "id": "00000000000000000000000000000012",
+     "alias": "loss_ratio",
+     "display_name": "Loss ratio",
+     "sql": [
+      "SUM(v_monthly_performance.incurred_loss) / NULLIF(SUM(v_monthly_performance.earned_premium), 0)"
+     ],
+     "synonyms": [
+      "LR",
+      "loss ratio"
+     ]
+    },
+    {
+     "id": "00000000000000000000000000000013",
+     "alias": "claim_frequency",
+     "display_name": "Claim frequency (per house-year)",
+     "sql": [
+      "SUM(v_monthly_performance.claim_count) / NULLIF(SUM(v_monthly_performance.earned_exposure), 0)"
+     ],
+     "synonyms": [
+      "frequency"
+     ]
+    },
+    {
+     "id": "00000000000000000000000000000014",
+     "alias": "claim_severity",
+     "display_name": "Claim severity",
+     "sql": [
+      "SUM(v_monthly_performance.incurred_loss) / NULLIF(SUM(v_monthly_performance.claim_count), 0)"
+     ],
+     "synonyms": [
+      "severity",
+      "average claim cost"
+     ]
+    }
+   ]
+  }
+ },
+ "benchmarks": {
+  "questions": [
+   {
+    "id": "00000000000000000000000000000016",
+    "question": [
+     "Which states have the highest loss ratios?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS loss_ratio\n",
+       "FROM workspace.hoins_risk_analytics.v_monthly_performance GROUP BY state ORDER BY loss_ratio DESC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000017",
+    "question": [
+     "Which states have the lowest loss ratios?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS loss_ratio\n",
+       "FROM workspace.hoins_risk_analytics.v_monthly_performance GROUP BY state ORDER BY loss_ratio ASC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000018",
+    "question": [
+     "What are the monthly trends in claim frequency and severity?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT reporting_month,\n",
+       "       SUM(claim_count) / NULLIF(SUM(earned_exposure), 0) AS claim_frequency,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(claim_count), 0) AS claim_severity\n",
+       "FROM workspace.hoins_risk_analytics.v_monthly_performance GROUP BY reporting_month ORDER BY reporting_month"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00000000000000000000000000000019",
+    "question": [
+     "Which risk segments demonstrate unfavorable performance?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT risk_segment, SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS loss_ratio,\n",
+       "       SUM(claim_count) / NULLIF(SUM(earned_exposure), 0) AS claim_frequency,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(claim_count), 0) AS claim_severity\n",
+       "FROM workspace.hoins_risk_analytics.v_monthly_performance GROUP BY risk_segment ORDER BY loss_ratio DESC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001a",
+    "question": [
+     "Which states have favorable loss ratios and strong premium growth?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, loss_ratio, written_premium_growth_yoy\n",
+       "FROM workspace.hoins_risk_analytics.v_state_scorecard\n",
+       "WHERE loss_ratio < (SELECT SUM(incurred_loss) / SUM(earned_premium) FROM workspace.hoins_risk_analytics.v_monthly_performance)\n",
+       "  AND written_premium_growth_yoy > (SELECT SUM(wp_2025) / SUM(wp_2024) - 1 FROM workspace.hoins_risk_analytics.v_state_scorecard)\n",
+       "ORDER BY loss_ratio"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001b",
+    "question": [
+     "Which property characteristics are associated with higher claim costs?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT 'roof_age_band' AS characteristic, roof_age_band AS value,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(earned_exposure), 0) AS loss_cost_per_house_year,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS loss_ratio\n",
+       "FROM workspace.hoins_risk_analytics.v_policy_performance GROUP BY roof_age_band\n",
+       "UNION ALL\n",
+       "SELECT 'construction_type', construction_type,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(earned_exposure), 0), SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0)\n",
+       "FROM workspace.hoins_risk_analytics.v_policy_performance GROUP BY construction_type\n",
+       "ORDER BY characteristic, loss_cost_per_house_year DESC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001c",
+    "question": [
+     "How do quote-to-bind conversion rates vary across states?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, COUNT(*) AS quotes, SUM(is_bound) AS bound, SUM(is_bound) / COUNT(*) AS quote_to_bind_rate\n",
+       "FROM workspace.hoins_risk_analytics.v_quote_conversion GROUP BY state ORDER BY quote_to_bind_rate DESC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001d",
+    "question": [
+     "Which customer segments demonstrate strong retention?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT payment_plan, customer_age_band, COUNT(*) AS terms_up_for_renewal,\n",
+       "       SUM(is_renewed) / COUNT(*) AS retention_rate\n",
+       "FROM workspace.hoins_risk_analytics.v_renewal_outcomes GROUP BY payment_plan, customer_age_band ORDER BY retention_rate DESC"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001e",
+    "question": [
+     "How would a hypothetical 5% premium increase affect modeled loss ratios, holding all other assumptions constant?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, SUM(incurred_loss) / NULLIF(SUM(earned_premium), 0) AS current_loss_ratio,\n",
+       "       SUM(incurred_loss) / NULLIF(SUM(earned_premium) * 1.05, 0) AS modeled_loss_ratio_plus_5pct\n",
+       "FROM workspace.hoins_risk_analytics.v_monthly_performance GROUP BY state ORDER BY state"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0000000000000000000000000000001f",
+    "question": [
+     "Which markets warrant further investigation for profitable growth?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT state, loss_ratio, non_cat_loss_ratio, written_premium_growth_yoy, quote_to_bind_rate, retention_rate\n",
+       "FROM workspace.hoins_risk_analytics.v_state_scorecard ORDER BY loss_ratio"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+n,asked_at_utc,status,n_queries,result_rows,conversation_id,question
+1,2026-12-09T19:02:43+00:00,COMPLETED,1,10,01f1f40320251e47b2ddb52591b4ff3d,Which states have the highest loss ratios?
+2,2026-12-09T19:03:11+00:00,COMPLETED,1,10,01f1f403306016b188f2766007636648,Which states have the lowest loss ratios?
+3,2026-12-09T19:03:29+00:00,COMPLETED,1,24,01f1f4033b5a182b9aedb25b41f19043,What are the monthly trends in claim frequency and severity?
+4,2026-12-09T19:03:48+00:00,COMPLETED,1,4,01f1f403467619b5b40a8a4bef5c96f8,Which risk segments demonstrate unfavorable performance?
+5,2026-12-09T19:04:07+00:00,COMPLETED,1,10,01f1f40351d41247a60662bd4a8a6408,Which states have favorable loss ratios and strong premium growth?
+6,2026-12-09T19:04:32+00:00,COMPLETED,1,1109,01f1f40360b51abd910eb96a261a2833,Which property characteristics are associated with higher claim costs?
+7,2026-12-09T19:04:57+00:00,COMPLETED,1,10,01f1f4036fc119af8d74ddfa04978e1f,How do quote-to-bind conversion rates vary across states?
+8,2026-12-09T19:05:15+00:00,COMPLETED,1,36,01f1f4037a2a1eb38bfe471811995fcb,Which customer segments demonstrate strong retention?
+9,2026-12-09T19:05:34+00:00,COMPLETED,1,1,01f1f40385df1879aa949538f1329f70,"How would a hypothetical 5% premium increase affect modeled loss ratios, holding all other assumptions constant?"
+10,2026-12-09T19:05:54+00:00,COMPLETED,0,0,01f1f40391da13e78489f8c9f9fb676b,Which markets warrant further investigation for profitable growth?
+10-followup,2026-12-09T19:10:04+00:00,COMPLETED,1,2,01f1f40391da13e78489f8c9f9fb676b,Use states. Favorable means a 24-month loss ratio below the portfolio loss ratio and a non-catastrophe loss ratio below the portfolio non-catastrophe loss ratio; then rank those states by 2025 vs 2024 written premium growth and also show retention rate and quote-to-bind rate.

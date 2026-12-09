@@ -1,0 +1,11 @@
+question_id,question,checks,result,finding
+q01,Which states have the highest loss ratios?,10,PASS,Ranking order identical to independent ranking
+q02,Which states have the lowest loss ratios?,10,PASS,Ranking order identical to independent ranking
+q03,What are the monthly trends in claim frequency and severity?,48,FLAG,Numbers match; omitted immaturity caveat for latest months
+q04,Which risk segments demonstrate unfavorable performance?,4,FLAG,Numbers correct for 2025; scope assumption (2025 only) not requested. Segment ranking same as full window: True
+q05,Which states have favorable loss ratios and strong premium growth?,20,FAIL,"Row values correct; narrative lists ['FL'] despite violating its own threshold; thresholds arbitrary. Independent: ['AZ', 'SC', 'TN']"
+q10,Which markets warrant further investigation for profitable growth? (+ clarification follow-up),7,PASS,Original: clarification request (no SQL). Follow-up: selection and values match
+q06,Which property characteristics are associated with higher claim costs?,1,FLAG,Numbers reproduce; conclusion drawn from single-claim cells (statistically unsupported). Directionally consistent with one-way roof-age analysis.
+q07,How do quote-to-bind conversion rates vary across states?,10,PASS,All 10 states match
+q08,Which customer segments demonstrate strong retention?,36,PASS,All 36 segment retention rates match; segments have n >= 85 terms
+q09,"How would a hypothetical 5% premium increase affect modeled loss ratios, holding all other assumptions constant?",4,PASS,"EP, incurred, LR and modeled LR match all sources"
