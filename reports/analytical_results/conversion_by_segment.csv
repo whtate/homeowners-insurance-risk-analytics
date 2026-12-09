@@ -1,0 +1,5 @@
+risk_segment,quotes,bound_quotes,avg_quoted_premium,quote_to_bind_rate
+Elevated,21965,4384,4280.666301,0.199590
+High Risk,7116,1691,5701.706246,0.237634
+Preferred,23023,3988,4254.422692,0.173218
+Standard,47896,8651,3933.201937,0.180621

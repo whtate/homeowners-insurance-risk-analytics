@@ -1,0 +1,64 @@
+stage,table,check,failed_rows,total_rows,severity,status,detail
+raw_profile,states,exact_duplicate_rows,0,10,warning,PASS,raw layer; removed by cleaning
+raw_profile,geo_zones,exact_duplicate_rows,0,120,warning,PASS,raw layer; removed by cleaning
+raw_profile,customers,exact_duplicate_rows,0,24914,warning,PASS,raw layer; removed by cleaning
+raw_profile,policies,exact_duplicate_rows,0,24914,warning,PASS,raw layer; removed by cleaning
+raw_profile,policies,null_values:property_age,90,24914,warning,WARN,
+raw_profile,policies,null_values:year_built,90,24914,warning,WARN,
+raw_profile,policy_terms,exact_duplicate_rows,0,41197,warning,PASS,raw layer; removed by cleaning
+raw_profile,quotes,exact_duplicate_rows,480,100480,warning,WARN,raw layer; removed by cleaning
+raw_profile,quotes,null_values:construction_type,957,100480,warning,WARN,
+raw_profile,monthly_exposure,exact_duplicate_rows,600,326225,warning,WARN,raw layer; removed by cleaning
+raw_profile,cat_events,exact_duplicate_rows,0,46,warning,PASS,raw layer; removed by cleaning
+raw_profile,claims,exact_duplicate_rows,0,5119,warning,PASS,raw layer; removed by cleaning
+raw_profile,claim_transactions,exact_duplicate_rows,0,16577,warning,PASS,raw layer; removed by cleaning
+raw_profile,quotes,nonstandard_state_code,400,100480,warning,WARN,"examples: ['al', 'az', 'fl', 'ga', 'la']"
+raw_profile,claims,nonstandard_claim_type,60,5119,warning,WARN,"examples: [' FIRE/LIGHTNING ', ' FREEZE ', ' HURRICANE ', ' LIABILITY ']"
+clean_validation,states,primary_key_unique:state_code,0,10,error,PASS,
+clean_validation,geo_zones,primary_key_unique:geo_zone_id,0,120,error,PASS,
+clean_validation,customers,primary_key_unique:customer_id,0,24914,error,PASS,
+clean_validation,policies,primary_key_unique:policy_id,0,24914,error,PASS,
+clean_validation,policy_terms,primary_key_unique:term_id,0,41197,error,PASS,
+clean_validation,quotes,primary_key_unique:quote_id,0,100000,error,PASS,
+clean_validation,monthly_exposure,primary_key_unique:policy_id+reporting_month,0,325625,error,PASS,
+clean_validation,cat_events,primary_key_unique:cat_event_id,0,46,error,PASS,
+clean_validation,claims,primary_key_unique:claim_id,0,5119,error,PASS,
+clean_validation,claim_transactions,primary_key_unique:transaction_id,0,16577,error,PASS,
+clean_validation,geo_zones,foreign_key:state_code->states.state_code,0,120,error,PASS,
+clean_validation,policies,foreign_key:customer_id->customers.customer_id,0,24914,error,PASS,
+clean_validation,policies,foreign_key:state->states.state_code,0,24914,error,PASS,
+clean_validation,policies,foreign_key:geo_zone_id->geo_zones.geo_zone_id,0,24914,error,PASS,
+clean_validation,policy_terms,foreign_key:policy_id->policies.policy_id,0,41197,error,PASS,
+clean_validation,quotes,foreign_key:state->states.state_code,0,100000,error,PASS,
+clean_validation,quotes,foreign_key:bound_policy_id->policies.policy_id,0,100000,error,PASS,
+clean_validation,monthly_exposure,foreign_key:policy_id->policies.policy_id,0,325625,error,PASS,
+clean_validation,monthly_exposure,foreign_key:term_id->policy_terms.term_id,0,325625,error,PASS,
+clean_validation,claims,foreign_key:policy_id->policies.policy_id,0,5119,error,PASS,
+clean_validation,claims,foreign_key:term_id->policy_terms.term_id,0,5119,error,PASS,
+clean_validation,claims,foreign_key:cat_event_id->cat_events.cat_event_id,0,5119,error,PASS,
+clean_validation,claim_transactions,foreign_key:claim_id->claims.claim_id,0,16577,error,PASS,
+clean_validation,policies,non_negative:annual_premium,0,24914,error,PASS,
+clean_validation,policy_terms,non_negative:written_premium,0,41197,error,PASS,
+clean_validation,quotes,non_negative:quoted_premium,0,100000,error,PASS,
+clean_validation,monthly_exposure,non_negative:earned_premium,0,325625,error,PASS,
+clean_validation,claims,non_negative:paid_loss,0,5119,error,PASS,
+clean_validation,claims,non_negative:outstanding_reserves,0,5119,error,PASS,
+clean_validation,claims,non_negative:incurred_loss,0,5119,error,PASS,
+clean_validation,policies,non_negative:coverage_amount,0,24914,error,PASS,
+clean_validation,claims,incurred_equals_paid_plus_reserve,0,5119,error,PASS,
+clean_validation,claims,claim_paid_reconciles_to_transactions,0,5119,error,PASS,
+clean_validation,claims,claim_reserve_reconciles_to_transactions,0,5119,error,PASS,
+clean_validation,claims,closed_claims_have_zero_reserve,0,5119,error,PASS,
+clean_validation,claims,claim_date_within_term_coverage,0,5119,error,PASS,
+clean_validation,claims,claim_date_in_reporting_window,0,5119,error,PASS,
+clean_validation,claims,report_date_not_before_claim_date,0,5119,error,PASS,
+clean_validation,monthly_exposure,exposure_month_is_first_of_month,0,325625,error,PASS,
+clean_validation,monthly_exposure,earned_exposure_between_0_and_1,0,325625,error,PASS,
+clean_validation,monthly_exposure,exposure_month_in_reporting_window,0,325625,error,PASS,
+clean_validation,policies,earned_premium_not_above_written,0,24787,error,PASS,
+clean_validation,quotes,bound_quote_has_policy,0,100000,error,PASS,
+clean_validation,quotes,unbound_quote_has_no_policy,0,100000,error,PASS,
+clean_validation,quotes,bound_policy_id_unique,0,100000,error,PASS,
+clean_validation,policy_terms,term_expiration_after_effective,0,41197,error,PASS,
+clean_validation,policies,null_property_age,90,24914,warning,WARN,kept NULL; bucketed as 'Unknown' in analysis
+clean_validation,quotes,unknown_construction_type,950,100000,warning,WARN,missing in source; labelled 'Unknown'

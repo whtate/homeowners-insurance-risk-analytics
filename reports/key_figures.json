@@ -1,0 +1,397 @@
+{
+ "generated_at_utc": "2026-12-09T19:18:36+00:00",
+ "window": [
+  "2024-01-01",
+  "2025-12-31"
+ ],
+ "portfolio": {
+  "active_policies_at_period_end": 21385.0,
+  "written_premium": 150882000.74,
+  "earned_premium": 110930824.08,
+  "earned_exposure": 26265.6641,
+  "paid_loss": 61478402.5,
+  "outstanding_reserves": 15343911.66,
+  "incurred_loss": 76822314.16,
+  "claim_count": 4508.0,
+  "loss_ratio": 0.692524506124628,
+  "claim_frequency": 0.1716309164644265,
+  "claim_severity": 17041.329671694763,
+  "quotes": 100000.0,
+  "bound_quotes": 18714.0,
+  "quote_to_bind_rate": 0.18714,
+  "terms_up_for_renewal": 18616.0,
+  "renewed_terms": 16283.0,
+  "retention_rate": 0.8746776966050709,
+  "new_policies": 18714.0
+ },
+ "portfolio_2024": {
+  "active_policies_at_period_end": 12935.0,
+  "written_premium": 54979781.95,
+  "earned_premium": 38272364.23,
+  "earned_exposure": 9364.0354,
+  "paid_loss": 26816447.9,
+  "outstanding_reserves": 602396.97,
+  "incurred_loss": 27418844.87,
+  "claim_count": 1484.0,
+  "loss_ratio": 0.7164136687565172,
+  "claim_frequency": 0.15847868357797684,
+  "claim_severity": 18476.310559299192,
+  "quotes": 44810.0,
+  "bound_quotes": 8085.0,
+  "quote_to_bind_rate": 0.18042847578665477,
+  "terms_up_for_renewal": 5941.0,
+  "renewed_terms": 5337.0,
+  "retention_rate": 0.8983336138697189,
+  "new_policies": 7844.0
+ },
+ "portfolio_2025": {
+  "active_policies_at_period_end": 21385.0,
+  "written_premium": 95902218.79,
+  "earned_premium": 72658459.85,
+  "earned_exposure": 16901.6287,
+  "paid_loss": 34661954.6,
+  "outstanding_reserves": 14741514.69,
+  "incurred_loss": 49403469.29,
+  "claim_count": 3024.0,
+  "loss_ratio": 0.6799410473603646,
+  "claim_frequency": 0.17891766830111186,
+  "claim_severity": 16337.126087962963,
+  "quotes": 55190.0,
+  "bound_quotes": 10629.0,
+  "quote_to_bind_rate": 0.19258923718064866,
+  "terms_up_for_renewal": 12675.0,
+  "renewed_terms": 10946.0,
+  "retention_rate": 0.8635897435897436,
+  "new_policies": 10870.0
+ },
+ "portfolio_non_cat_loss_ratio": 0.3529403836553561,
+ "portfolio_written_premium_growth": 0.7443179181251733,
+ "cat_share_of_incurred": 0.49035683136989205,
+ "state_scorecard": [
+  {
+   "state": "AL",
+   "earned_premium": 6933732.08,
+   "earned_exposure": 1841.684265,
+   "claim_count": 404,
+   "incurred_loss": 5937907.61,
+   "paid_loss": 4725037.18,
+   "outstanding_reserves": 1212870.43,
+   "cat_incurred_loss": 3845793.71,
+   "loss_ratio": 0.85638,
+   "claim_frequency": 0.219364,
+   "claim_severity": 14697.791114,
+   "average_earned_premium": 3764.88642,
+   "written_premium_growth_yoy": 0.71971,
+   "policy_growth_yoy": 0.632432,
+   "quote_to_bind_rate": 0.192665,
+   "retention_rate": 0.871114,
+   "non_cat_loss_ratio": 0.30173
+  },
+  {
+   "state": "AZ",
+   "earned_premium": 5688688.29,
+   "earned_exposure": 1765.584083,
+   "claim_count": 219,
+   "incurred_loss": 3401102.39,
+   "paid_loss": 2887751.7,
+   "outstanding_reserves": 513350.69,
+   "cat_incurred_loss": 618503.38,
+   "loss_ratio": 0.597871,
+   "claim_frequency": 0.124038,
+   "claim_severity": 15530.1479,
+   "average_earned_premium": 3221.986619,
+   "written_premium_growth_yoy": 0.775168,
+   "policy_growth_yoy": 0.740521,
+   "quote_to_bind_rate": 0.131888,
+   "retention_rate": 0.920807,
+   "non_cat_loss_ratio": 0.489146
+  },
+  {
+   "state": "FL",
+   "earned_premium": 22292307.24,
+   "earned_exposure": 4198.160205,
+   "claim_count": 607,
+   "incurred_loss": 11168536.68,
+   "paid_loss": 6575333.9,
+   "outstanding_reserves": 4593202.78,
+   "cat_incurred_loss": 5968206.77,
+   "loss_ratio": 0.501004,
+   "claim_frequency": 0.144587,
+   "claim_severity": 18399.566194,
+   "average_earned_premium": 5310.018235,
+   "written_premium_growth_yoy": 0.696207,
+   "policy_growth_yoy": 0.552217,
+   "quote_to_bind_rate": 0.185049,
+   "retention_rate": 0.854455,
+   "non_cat_loss_ratio": 0.233279
+  },
+  {
+   "state": "GA",
+   "earned_premium": 8420992.3,
+   "earned_exposure": 2311.56736,
+   "claim_count": 347,
+   "incurred_loss": 4979616.98,
+   "paid_loss": 4441191.88,
+   "outstanding_reserves": 538425.1,
+   "cat_incurred_loss": 1306590.26,
+   "loss_ratio": 0.591334,
+   "claim_frequency": 0.150115,
+   "claim_severity": 14350.48121,
+   "average_earned_premium": 3642.979411,
+   "written_premium_growth_yoy": 0.565629,
+   "policy_growth_yoy": 0.471861,
+   "quote_to_bind_rate": 0.167158,
+   "retention_rate": 0.89861,
+   "non_cat_loss_ratio": 0.436175
+  },
+  {
+   "state": "LA",
+   "earned_premium": 10735970.14,
+   "earned_exposure": 2487.764756,
+   "claim_count": 772,
+   "incurred_loss": 15161973.9,
+   "paid_loss": 11213404.52,
+   "outstanding_reserves": 3948569.38,
+   "cat_incurred_loss": 11407256.26,
+   "loss_ratio": 1.412259,
+   "claim_frequency": 0.310319,
+   "claim_severity": 19639.862565,
+   "average_earned_premium": 4315.508576,
+   "written_premium_growth_yoy": 0.739075,
+   "policy_growth_yoy": 0.623083,
+   "quote_to_bind_rate": 0.236411,
+   "retention_rate": 0.769096,
+   "non_cat_loss_ratio": 0.349732
+  },
+  {
+   "state": "MS",
+   "earned_premium": 4631910.35,
+   "earned_exposure": 1423.262348,
+   "claim_count": 363,
+   "incurred_loss": 5192975.88,
+   "paid_loss": 4671834.86,
+   "outstanding_reserves": 521141.02,
+   "cat_incurred_loss": 3737530.37,
+   "loss_ratio": 1.12113,
+   "claim_frequency": 0.255048,
+   "claim_severity": 14305.718678,
+   "average_earned_premium": 3254.431874,
+   "written_premium_growth_yoy": 0.741628,
+   "policy_growth_yoy": 0.678977,
+   "quote_to_bind_rate": 0.229118,
+   "retention_rate": 0.858883,
+   "non_cat_loss_ratio": 0.314221
+  },
+  {
+   "state": "NC",
+   "earned_premium": 10011828.23,
+   "earned_exposure": 2479.409115,
+   "claim_count": 309,
+   "incurred_loss": 5346176.27,
+   "paid_loss": 4830800.85,
+   "outstanding_reserves": 515375.42,
+   "cat_incurred_loss": 1824090.61,
+   "loss_ratio": 0.533986,
+   "claim_frequency": 0.124626,
+   "claim_severity": 17301.541327,
+   "average_earned_premium": 4037.989604,
+   "written_premium_growth_yoy": 0.727638,
+   "policy_growth_yoy": 0.684298,
+   "quote_to_bind_rate": 0.151862,
+   "retention_rate": 0.915206,
+   "non_cat_loss_ratio": 0.351792
+  },
+  {
+   "state": "SC",
+   "earned_premium": 8585511.73,
+   "earned_exposure": 1990.036421,
+   "claim_count": 235,
+   "incurred_loss": 4137534.22,
+   "paid_loss": 3325959.78,
+   "outstanding_reserves": 811574.44,
+   "cat_incurred_loss": 952262.62,
+   "loss_ratio": 0.481921,
+   "claim_frequency": 0.118088,
+   "claim_severity": 17606.528596,
+   "average_earned_premium": 4314.248543,
+   "written_premium_growth_yoy": 0.883024,
+   "policy_growth_yoy": 0.817419,
+   "quote_to_bind_rate": 0.149156,
+   "retention_rate": 0.913818,
+   "non_cat_loss_ratio": 0.371005
+  },
+  {
+   "state": "TN",
+   "earned_premium": 9396407.58,
+   "earned_exposure": 2759.628482,
+   "claim_count": 428,
+   "incurred_loss": 5410057.43,
+   "paid_loss": 4743996.58,
+   "outstanding_reserves": 666060.85,
+   "cat_incurred_loss": 1541483.58,
+   "loss_ratio": 0.575758,
+   "claim_frequency": 0.155093,
+   "claim_severity": 12640.321098,
+   "average_earned_premium": 3404.953834,
+   "written_premium_growth_yoy": 0.952302,
+   "policy_growth_yoy": 0.828078,
+   "quote_to_bind_rate": 0.219027,
+   "retention_rate": 0.890574,
+   "non_cat_loss_ratio": 0.411708
+  },
+  {
+   "state": "TX",
+   "earned_premium": 24233476.14,
+   "earned_exposure": 5008.567059,
+   "claim_count": 824,
+   "incurred_loss": 16086432.8,
+   "paid_loss": 14063091.25,
+   "outstanding_reserves": 2023341.55,
+   "cat_incurred_loss": 6468628.99,
+   "loss_ratio": 0.66381,
+   "claim_frequency": 0.164518,
+   "claim_severity": 19522.369903,
+   "average_earned_premium": 4838.405048,
+   "written_premium_growth_yoy": 0.735347,
+   "policy_growth_yoy": 0.636914,
+   "quote_to_bind_rate": 0.215992,
+   "retention_rate": 0.876344,
+   "non_cat_loss_ratio": 0.396881
+  }
+ ],
+ "risk_segment_window": {
+  "Elevated": {
+   "loss_ratio": 0.791327,
+   "claim_frequency": 0.196153,
+   "claim_severity": 17420.973424
+  },
+  "High Risk": {
+   "loss_ratio": 0.799408,
+   "claim_frequency": 0.280794,
+   "claim_severity": 16369.782664
+  },
+  "Preferred": {
+   "loss_ratio": 0.615791,
+   "claim_frequency": 0.134274,
+   "claim_severity": 19207.362241
+  },
+  "Standard": {
+   "loss_ratio": 0.653051,
+   "claim_frequency": 0.159383,
+   "claim_severity": 16143.628101
+  }
+ },
+ "risk_segment_2025": {
+  "Elevated": {
+   "loss_ratio": 0.757743
+  },
+  "High Risk": {
+   "loss_ratio": 0.861173
+  },
+  "Preferred": {
+   "loss_ratio": 0.608864
+  },
+  "Standard": {
+   "loss_ratio": 0.628284
+  }
+ },
+ "roof_age": {
+  "00-05 yrs": {
+   "loss_ratio": 0.620661,
+   "claim_frequency": 0.144923
+  },
+  "06-10 yrs": {
+   "loss_ratio": 0.649489,
+   "claim_frequency": 0.160886
+  },
+  "11-15 yrs": {
+   "loss_ratio": 0.660582,
+   "claim_frequency": 0.168082
+  },
+  "16-20 yrs": {
+   "loss_ratio": 0.774903,
+   "claim_frequency": 0.198382
+  },
+  "21+ yrs": {
+   "loss_ratio": 0.89193,
+   "claim_frequency": 0.23198
+  }
+ },
+ "construction": {
+  "Frame": {
+   "loss_ratio": 0.741347,
+   "claim_frequency": 0.190772
+  },
+  "Masonry": {
+   "loss_ratio": 0.608286,
+   "claim_frequency": 0.152421
+  },
+  "Masonry Veneer": {
+   "loss_ratio": 0.696237,
+   "claim_frequency": 0.16287
+  },
+  "Superior": {
+   "loss_ratio": 0.585243,
+   "claim_frequency": 0.140037
+  }
+ },
+ "premium_band": {
+  "1: <$2k": {
+   "loss_ratio": 0.613375
+  },
+  "2: $2k-4k": {
+   "loss_ratio": 0.644708
+  },
+  "3: $4k-6k": {
+   "loss_ratio": 0.639438
+  },
+  "4: $6k-8k": {
+   "loss_ratio": 0.822996
+  },
+  "5: $8k+": {
+   "loss_ratio": 0.8372
+  }
+ },
+ "claim_type_share": {
+  "Hurricane": 0.364338,
+  "Wind/Hail": 0.224888,
+  "Water Damage": 0.2023,
+  "Fire/Lightning": 0.134879,
+  "Liability": 0.032216,
+  "Other": 0.019967,
+  "Theft/Vandalism": 0.017947,
+  "Freeze": 0.003466
+ },
+ "retention_by_payment_plan": {
+  "Annual Pay": 0.862754,
+  "Escrow": 0.902594,
+  "Monthly Installments": 0.829489
+ },
+ "conversion_by_channel": {
+  "Agent": 0.234061,
+  "Direct Online": 0.162391,
+  "Partner Referral": 0.184352
+ },
+ "growth_candidates": [
+  "NC",
+  "FL"
+ ],
+ "loss_ratio_above_100pct": [
+  "LA",
+  "MS"
+ ],
+ "pricing_2025_static": {
+  "5% decrease": 0.715727,
+  "Current": 0.679941,
+  "5% increase": 0.647563,
+  "10% increase": 0.618128,
+  "15% increase": 0.591253
+ },
+ "pricing_2025_elastic_premium_change": {
+  "5% decrease": -0.010392,
+  "Current": 0.0,
+  "5% increase": 0.006223,
+  "10% increase": 0.008277,
+  "15% increase": 0.006161
+ }
+}
