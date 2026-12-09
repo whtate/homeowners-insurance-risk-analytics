@@ -1,0 +1,53 @@
+// Homeowners Insurance Risk Analytics - DAX measures (synthetic data)
+// STATUS: written to the project's metric definitions; NOT yet loaded into a Power BI model or verified.
+// Model assumed (see powerbi/README.md): Exposure, Claims, PolicyTerms, Quotes, Policies, Customers,
+// States (dimension), 'Date' (calendar). All ratios are DIVIDE(sum, sum) - never averages of ratios.
+
+Earned Premium = SUM ( Exposure[earned_premium] )
+Earned Exposure = SUM ( Exposure[earned_exposure] )
+Incurred Losses = SUM ( Claims[incurred_loss] )
+Paid Losses = SUM ( Claims[paid_loss] )
+Claim Count =
+    CALCULATE ( COUNTROWS ( Claims ), Claims[claim_status] <> "Closed Without Payment" )
+Cat Incurred =
+    CALCULATE ( [Incurred Losses], Claims[cat_event_id] <> BLANK () )   // "" and null both compare equal to BLANK()
+
+Loss Ratio = DIVIDE ( [Incurred Losses], [Earned Premium] )
+Non-Cat Loss Ratio = DIVIDE ( [Incurred Losses] - [Cat Incurred], [Earned Premium] )
+Claim Frequency per 100 = 100 * DIVIDE ( [Claim Count], [Earned Exposure] )
+Claim Severity = DIVIDE ( [Incurred Losses], [Claim Count] )
+
+Quotes = COUNTROWS ( Quotes )
+Bound Quotes = CALCULATE ( COUNTROWS ( Quotes ), Quotes[conversion_status] = "Bound" )
+Quote to Bind = DIVIDE ( [Bound Quotes], [Quotes] )
+
+// Renewal decisions are dated by term expiration (inactive relationship 'Date'[Date] -> PolicyTerms[term_expiration_date])
+Renewal Decisions =
+    CALCULATE (
+        COUNTROWS ( PolicyTerms ),
+        PolicyTerms[renewal_outcome] IN { "Renewed", "Customer Non-Renewed", "Company Non-Renewed" },
+        USERELATIONSHIP ( 'Date'[Date], PolicyTerms[term_expiration_date] )
+    )
+Renewed Terms =
+    CALCULATE (
+        COUNTROWS ( PolicyTerms ),
+        PolicyTerms[renewal_outcome] = "Renewed",
+        USERELATIONSHIP ( 'Date'[Date], PolicyTerms[term_expiration_date] )
+    )
+Retention Rate = DIVIDE ( [Renewed Terms], [Renewal Decisions] )
+
+// Written premium is dated by term effective date (active relationship)
+Written Premium = SUM ( PolicyTerms[written_premium] )
+Written Premium Growth YoY =
+    VAR cy = [Written Premium]
+    VAR py = CALCULATE ( [Written Premium], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    RETURN DIVIDE ( cy - py, py )
+
+Policies In Force (period end) =
+    VAR lastMonth = CALCULATE ( MAX ( Exposure[reporting_month] ) )
+    RETURN CALCULATE ( COUNTROWS ( Exposure ), Exposure[policy_status] = "Active", Exposure[reporting_month] = lastMonth )
+
+// Pricing scenario: create a numeric what-if parameter 'Premium Change' (-0.05 to 0.15, step 0.05)
+Modeled Loss Ratio =
+    DIVIDE ( [Incurred Losses], [Earned Premium] * ( 1 + SELECTEDVALUE ( 'Premium Change'[Premium Change], 0 ) ) )
+Loss Margin Before Expenses = [Earned Premium] - [Incurred Losses]   // NOT underwriting profit
