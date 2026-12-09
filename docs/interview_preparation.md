@@ -120,7 +120,7 @@ connection gets a short-lived token at connect time through a header helper. The
 and offers no free-form SQL. Captured evidence was redacted for user ids and local paths, and I scanned for secrets before committing.
 
 **22. How much did you rely on Claude Code, and how do you know the code is right?**
-Claude Code wrote most of the code under my direction. Correctness rests on 77 automated tests (including a hand-calculated
+Claude Code wrote most of the code under my direction. Correctness rests on 78 automated tests (including a hand-calculated
 fixture), 48 data checks, 170 cross-source validation checks, a reproducibility check, and my own manual exercises. The
 development log lists 23 real errors found and fixed, including a silent string truncation that made retention exactly 100%.
 

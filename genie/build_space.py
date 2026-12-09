@@ -24,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT))
 
+from src.settings import databricks_profile  # noqa: E402
+
 FQ = "workspace.hoins_risk_analytics"
 TITLE = "Homeowners Insurance Risk Analytics (Synthetic)"
 DESCRIPTION = ("Synthetic homeowners insurance portfolio for a fictional insurer: 10 US states, Jan 2024 - Dec 2025, "
@@ -290,7 +292,7 @@ def main() -> None:
         return
     from databricks.sdk import WorkspaceClient
     from src import dbx
-    w = WorkspaceClient(profile=os.environ.get("DATABRICKS_CONFIG_PROFILE", "kin-portfolio"))
+    w = WorkspaceClient(profile=databricks_profile())
     id_file = ROOT / "genie" / "space_id.txt"
     body = {"title": TITLE, "description": DESCRIPTION, "warehouse_id": dbx.warehouse_id(),
             "serialized_space": json.dumps(space)}

@@ -25,7 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     from databricks.sdk.core import Config
 
-    host = Config(profile=os.environ.get("DATABRICKS_CONFIG_PROFILE", "kin-portfolio")).host.rstrip("/")
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from src.settings import databricks_profile
+
+    host = Config(profile=databricks_profile()).host.rstrip("/")
     space_id = (ROOT / "genie" / "space_id.txt").read_text().strip()
     # Absolute paths: the headersHelper shell does not necessarily start in the project directory.
     py = (ROOT / (".venv/Scripts/python.exe" if sys.platform == "win32" else ".venv/bin/python")).as_posix()

@@ -9,8 +9,8 @@ validated. **All data is synthetic.** Windows, Python 3.13 venv at `.venv`.
 ## Commands
 ```powershell
 .\.venv\Scripts\python.exe run_pipeline.py              # generate -> clean -> DuckDB -> metrics/report -> sample -> tests
-.\.venv\Scripts\python.exe -m pytest                     # 77 tests
-.\.venv\Scripts\python.exe databricks\setup.py           # upload + run Databricks job (profile kin-portfolio)
+.\.venv\Scripts\python.exe -m pytest                     # 78 tests
+.\.venv\Scripts\python.exe databricks\setup.py           # upload + run Databricks job (profile from .env / env var)
 .\.venv\Scripts\python.exe genie\build_space.py          # create/update Genie space
 .\.venv\Scripts\python.exe genie\run_questions.py        # ask Genie, capture responses (auto-redacted)
 .\.venv\Scripts\python.exe -m src.validate_results       # cross-source validation (add --offline to skip Databricks)
@@ -29,7 +29,7 @@ validated. **All data is synthetic.** Windows, Python 3.13 venv at `.venv`.
 - `databricks/` must not contain `__init__.py` (it would shadow the `databricks.sdk` namespace).
 
 ## Security
-- Databricks auth: existing CLI profile only (OAuth). No tokens in files. `.mcp.json` is generated and git-ignored.
+- Databricks auth: existing CLI profile only (OAuth), name resolved by `src/settings.py` (env var or git-ignored `.env`; never hard-code it). No tokens in files. `.mcp.json` is generated and git-ignored.
 - Local MCP server: read-only DuckDB, allow-listed parameters, no free-form SQL. Do not connect Databricks' managed SQL MCP (write-capable).
 - Raw/clean data and `*.duckdb` are git-ignored (regenerate with `run_pipeline.py`); `data/sample/` is committed.
 - Scan for secrets and PII before every commit; never force-push; repository visibility changes need owner approval.

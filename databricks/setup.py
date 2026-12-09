@@ -6,8 +6,8 @@ Usage (from the project root, after the local pipeline has run):
 
 Run as a script (not `-m`): a local package named `databricks` would shadow the SDK namespace.
 
-Authentication: uses the existing Databricks CLI profile (default `kin-portfolio`, override with
-DATABRICKS_CONFIG_PROFILE). No tokens are read or stored by this script.
+Authentication: uses an existing Databricks CLI profile (DATABRICKS_CONFIG_PROFILE from the environment or the
+git-ignored `.env`; default DEFAULT). No tokens are read or stored by this script.
 
 Resources (all prefixed / scoped for easy removal, see docs/architecture.md#cleanup):
     schema  workspace.hoins_risk_analytics
@@ -39,7 +39,9 @@ from src.data_dictionary import TABLES, VIEWS
 
 log = logging.getLogger(__name__)
 
-PROFILE = os.environ.get("DATABRICKS_CONFIG_PROFILE", "kin-portfolio")
+from src.settings import databricks_profile  # noqa: E402
+
+PROFILE = databricks_profile()
 CATALOG = "workspace"
 SCHEMA = "hoins_risk_analytics"
 VOLUME = "landing"

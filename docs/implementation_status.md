@@ -23,7 +23,7 @@ Last updated: 2026-12-09.
 | Local MCP server (13 read-only tools) | ✅ | `mcp/server.py`; protocol test passes |
 | Databricks-managed Genie MCP used from Claude Code | ✅ | `docs/evidence/claude_code_mcp_session.jsonl` |
 | Independent validation (170 checks) | ✅ | 159 PASS, 7 FLAG, 1 FAIL (Genie Q5), 3 EXPECTED_MISMATCH |
-| Automated tests | ✅ | 77 passed (re-run 2026-12-09 after review corrections) |
+| Automated tests | ✅ | 78 passed (re-run 2026-12-09 before publication) |
 | Charts & automated report | ✅ | `docs/screenshots/`, `reports/portfolio_performance_report.md` |
 | Executive summary & business recommendations | ✅ | `reports/executive_summary.md`, `docs/business_recommendations.md` |
 | Documentation (README, CLAUDE.md, methodology, architecture, AI usage, dev log, interview prep, resume) | ✅ | `docs/` |
@@ -32,7 +32,7 @@ Last updated: 2026-12-09.
 | Local Git repository with incremental commits | ✅ | `git log` |
 | Owner manual review of Phase 1 | ⏳ | owner |
 | Manual validation exercises | ⏳ | `docs/manual_validation_exercises.md` |
-| ChatGPT independent review | ⏳ | prompt in `docs/ai_usage_log.md` §5; results recorded only after it is done |
+| ChatGPT independent review | ✅ | Completed 2026-12-09 (pass with recommended corrections); findings R01-R07 resolved, R08 deferred; see `docs/ai_usage_log.md` §5 |
 | Private GitHub repository created & pushed | ✅ | `whtate/homeowners-insurance-risk-analytics` (private), pushed over SSH via the Windows OpenSSH agent (configured by the owner) |
 | Repository made public | ⏳ | needs separate owner approval |
 

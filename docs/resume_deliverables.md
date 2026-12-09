@@ -20,7 +20,7 @@ Databricks) and audited Databricks Genie's answers: 151/151 computed values corr
 **Homeowners Insurance Risk Analytics** (personal project, synthetic data) | Python, SQL, Databricks, Genie, MCP, Excel
 - Analyzed loss ratio, claim frequency and severity, quote-to-bind conversion and retention across 10 states and 24 months (24,914 policies, 5,119 claims, 325,625 exposure records) using Python/Pandas, DuckDB and Databricks SQL; a Poisson GLM linked roof age to +18% claim frequency per 10 years.
 - Configured Databricks Genie and connected Claude Code to it through Databricks-managed MCP plus a 13-tool read-only MCP server; across 170 validation checks, Genie's 151 computed values were all correct, but I caught a wrong selection, an unrequested period change, a missing data-maturity caveat and conclusions drawn from one-claim samples.
-- Built a Unity Catalog / Delta Lake / PySpark pipeline on serverless Jobs, an AI/BI dashboard, and an Excel model (Power Query, PivotTables, VBA) that matched SQL and Python on 47/47 checks; 48 data-quality checks and 77 automated tests pass.
+- Built a Unity Catalog / Delta Lake / PySpark pipeline on serverless Jobs, an AI/BI dashboard, and an Excel model (Power Query, PivotTables, VBA) that matched SQL and Python on 47/47 checks; 48 data-quality checks and 78 automated tests pass.
 
 ## 4. Technical skills (used in this project)
 

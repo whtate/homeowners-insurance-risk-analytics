@@ -1,7 +1,7 @@
 """Thin read-only helper for running SQL on the Databricks SQL warehouse (Statement Execution API).
 
-Authentication comes from the Databricks CLI profile (DATABRICKS_CONFIG_PROFILE, default
-`kin-portfolio`); no credentials are handled here.
+Authentication comes from an existing Databricks CLI profile, chosen by `src.settings.databricks_profile()`
+(environment variable or git-ignored `.env`, default DEFAULT); no credentials are handled here.
 """
 from __future__ import annotations
 
@@ -14,7 +14,9 @@ import pandas as pd
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.service.sql import Disposition, Format, StatementState
 
-PROFILE = os.environ.get("DATABRICKS_CONFIG_PROFILE", "kin-portfolio")
+from src.settings import databricks_profile  # noqa: E402
+
+PROFILE = databricks_profile()
 CATALOG = "workspace"
 SCHEMA = "hoins_risk_analytics"
 WAREHOUSE_NAME = "Serverless Starter Warehouse"

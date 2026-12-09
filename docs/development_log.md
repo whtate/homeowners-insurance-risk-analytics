@@ -10,7 +10,7 @@ build session on 2026-12-09 (Claude Code, Opus 5.5, with the repository owner re
 | Python | 3.13.7 (also 3.12, 3.11 installed); project venv `.venv` on 3.13 |
 | Git / GitHub CLI | git 2.47.0; gh 2.106.1 authenticated as `whtate` (keyring), protocol ssh |
 | GitHub SSH | Key `id_ed25519` registered on GitHub and **accepted by the server**, but non-interactive `ssh -T` fails: the private key is passphrase-protected and the ssh-agent service is disabled. Push needs either an interactive passphrase or HTTPS through gh. |
-| Databricks CLI | v1.30.0; profile `kin-portfolio` valid (OAuth via CLI) |
+| Databricks CLI | v1.30.0; existing CLI profile valid (OAuth via CLI); profile name kept in the git-ignored `.env` |
 | Databricks workspace | Free Edition; catalogs `system`, `samples`, `workspace`; 1 SQL warehouse ("Serverless Starter Warehouse", 2X-Small, serverless) |
 | Genie | Available (starter "Bakehouse" space existed); CLI `genie` command group and REST API available |
 | Databricks-managed MCP | Genie and SQL endpoints both respond (verified with JSON-RPC `initialize` / `tools/list`) |

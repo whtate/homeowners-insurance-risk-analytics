@@ -23,7 +23,7 @@ from databricks.sdk.service.dashboards import Dashboard  # noqa: E402
 
 from src import dbx  # noqa: E402
 
-PROFILE = "kin-portfolio"
+PROFILE = dbx.PROFILE   # resolved by src.settings.databricks_profile()
 FQ = f"{dbx.CATALOG}.{dbx.SCHEMA}"
 NAME = "Homeowners Insurance Risk Analytics (Synthetic)"
 OUT_JSON = HERE / "hoins_risk_analytics.lvdash.json"

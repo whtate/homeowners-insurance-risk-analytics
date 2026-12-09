@@ -57,7 +57,7 @@ size, and narrative text that contradicted its own table. Details: [genie/config
 | Component | Evidence | Result |
 |---|---|---|
 | Cross-source validation | [`reports/validation_report.csv`](reports/validation_report.csv): Genie vs DuckDB SQL vs Databricks SQL vs Pandas vs MCP vs Excel | **170 checks:** 152 numeric comparisons (145 PASS, 7 FLAG = numbers match but interpretation flagged), 13 control totals (PASS), 2 selection-logic checks (1 PASS, 1 FAIL), 3 deliberate wrong-method demonstrations (expected mismatches, e.g. averaging state loss ratios) |
-| Automated tests | `python -m pytest`: metrics vs a hand-calculated fixture, data quality, SQL constraints, pricing, MCP (including a real stdio protocol test) | **77 passed** |
+| Automated tests | `python -m pytest`: metrics vs a hand-calculated fixture, data quality, SQL constraints, pricing, configuration, MCP (including a real stdio protocol test) | **78 passed** |
 | Data quality | [`reports/data_quality_report.csv`](reports/data_quality_report.csv) | 48 post-cleaning checks: 0 FAIL, 2 WARN; all injected defects detected |
 | Excel automation | [`excel/`](excel/): Power Query aggregates the raw-grain CSVs, SUMIFS formulas compute the metrics, PivotTables, VBA `RunAll` macro executed in Excel | **47 / 47 Excel checks PASS** |
 | Databricks pipeline | Serverless Job: PySpark load to Delta, reporting views and gold tables, validation task | 3 tasks SUCCESS; 38 / 38 in-cloud checks PASS |
@@ -111,7 +111,7 @@ databricks/   ingestion / reporting / validation notebooks, SDK setup, dashboard
 genie/        space configuration, definitions, prompts, unedited responses and generated SQL, validation summary
 mcp/          read-only MCP server (13 tools), Claude Code configuration, setup and security notes
 excel/        Power Query / VBA workbook, its builder, exported validation values
-tests/        77 tests
+tests/        78 tests
 reports/      executive summary, automated report, validation and data-quality reports
 docs/         methodology, architecture & ERD, AI usage log, development log, recommendations, interview prep
 data/         data dictionary and a 300-policy sample (full data is regenerated locally)

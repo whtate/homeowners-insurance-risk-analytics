@@ -95,10 +95,12 @@ No billable or classic compute resources were created.
 
 ### Cleanup
 
+Set `$env:DATABRICKS_CONFIG_PROFILE` to your CLI profile name first.
+
 ```powershell
-databricks jobs delete <job_id> -p kin-portfolio
-databricks lakeview trash $(Get-Content databricks\dashboard\dashboard_id.txt) -p kin-portfolio
-databricks genie trash-space $(Get-Content genie\space_id.txt) -p kin-portfolio
-databricks schemas delete workspace.hoins_risk_analytics --force -p kin-portfolio   # drops tables, views, volume
-databricks workspace delete /Workspace/Users/<you>/hoins_risk_analytics --recursive -p kin-portfolio
+databricks jobs delete <job_id> -p $env:DATABRICKS_CONFIG_PROFILE
+databricks lakeview trash $(Get-Content databricks\dashboard\dashboard_id.txt) -p $env:DATABRICKS_CONFIG_PROFILE
+databricks genie trash-space $(Get-Content genie\space_id.txt) -p $env:DATABRICKS_CONFIG_PROFILE
+databricks schemas delete workspace.hoins_risk_analytics --force -p $env:DATABRICKS_CONFIG_PROFILE   # drops tables, views, volume
+databricks workspace delete /Workspace/Users/<you>/hoins_risk_analytics --recursive -p $env:DATABRICKS_CONFIG_PROFILE
 ```

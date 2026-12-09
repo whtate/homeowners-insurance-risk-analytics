@@ -25,6 +25,7 @@ sys.path.append(str(ROOT))
 
 from databricks.sdk import WorkspaceClient  # noqa: E402
 
+from src.settings import databricks_profile  # noqa: E402
 from src.redact import _scrub  # noqa: E402  (removes user ids / local paths; analytics untouched)
 
 QUESTIONS = [
@@ -77,7 +78,7 @@ def main() -> None:
     ap.add_argument("--followup", nargs=2, metavar=("N", "TEXT"),
                     help="send TEXT as a follow-up in question N's conversation; saved as qNN_followup")
     args = ap.parse_args()
-    w = WorkspaceClient(profile=os.environ.get("DATABRICKS_CONFIG_PROFILE", "kin-portfolio"))
+    w = WorkspaceClient(profile=databricks_profile())
     space_id = (ROOT / "genie" / "space_id.txt").read_text().strip()
     (ROOT / "genie" / "generated_queries").mkdir(exist_ok=True)
     (ROOT / "genie" / "responses").mkdir(exist_ok=True)
