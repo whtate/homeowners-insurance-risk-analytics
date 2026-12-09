@@ -62,7 +62,7 @@ Closed Without Payment; retention measured on renewal decisions in `policy_terms
 | Spearman correlation (policy-level loss cost vs characteristics) | Notebook 01 | Descriptive only. |
 | Trends: MoM, QoQ, YoY | Notebooks 02; `calculate_metrics.monthly_trend/quarterly_trend/yoy_by_state` | Latest two months flagged immature. |
 | One-way characteristic analysis with claim counts | Notebook 03 | Claim counts shown for credibility. |
-| **Poisson GLM**, log link, offset log(earned exposure) | Notebook 03 | Frequency relativities with 95% CIs. Deviance/df = 0.59, so no overdispersion. Not a rating plan: severity and catastrophe would need separate models. |
+| **Poisson GLM**, log link, offset log(earned exposure) | Notebook 03 | Frequency relativities with 95% CIs. Pearson chi2/df = 0.99 (no overdispersion); deviance/df = 0.59 is low because most policies have small expected counts. Sensitivity: standard errors clustered by rating zone (shared catastrophe events) give a roof-age CI of 1.14-1.22 vs 1.14-1.23 model-based; zone clusters do not capture state-wide event dependence, so intervals may still be narrow. Not a rating plan: severity and catastrophe would need separate models. |
 | Scenario / sensitivity analysis | Notebook 04; `src/pricing_scenarios.py` | Static and illustrative-elasticity variants. |
 
 Not done (deliberately): causal claims, significance tests on two catastrophe years by state, or any rate indication.

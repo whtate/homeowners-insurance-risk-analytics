@@ -1,5 +1,5 @@
-risk_segment,terms_up_for_renewal,renewed_terms,company_non_renewed,retention_rate
-Elevated,4179,3652,29,0.873893
-High Risk,1397,1137,50,0.813887
-Preferred,4266,3755,16,0.880216
-Standard,8774,7739,51,0.882038
+risk_segment,terms_up_for_renewal,renewed_terms,company_non_renewed,retention_rate,voluntary_retention_rate
+Elevated,4179,3652,29,0.873893,0.880000
+High Risk,1397,1137,50,0.813887,0.844098
+Preferred,4266,3755,16,0.880216,0.883529
+Standard,8774,7739,51,0.882038,0.887195

@@ -1,5 +1,5 @@
-customer_age_band,terms_up_for_renewal,renewed_terms,company_non_renewed,retention_rate
-18-34,3163,2594,26,0.820107
-35-49,5999,5250,41,0.875146
-50-64,5693,5052,47,0.887406
-65+,3761,3387,32,0.900558
+customer_age_band,terms_up_for_renewal,renewed_terms,company_non_renewed,retention_rate,voluntary_retention_rate
+18-34,3163,2594,26,0.820107,0.826905
+35-49,5999,5250,41,0.875146,0.881168
+50-64,5693,5052,47,0.887406,0.894793
+65+,3761,3387,32,0.900558,0.908286

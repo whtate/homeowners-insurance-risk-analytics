@@ -129,6 +129,10 @@ def portfolio_summary(t: dict[str, pd.DataFrame], start: date = C.WINDOW_START, 
         "terms_up_for_renewal": int(len(r)),
         "renewed_terms": int((r["renewal_outcome"] == "Renewed").sum()),
         "retention_rate": safe_divide((r["renewal_outcome"] == "Renewed").sum(), len(r)),
+        # voluntary retention excludes company-initiated non-renewals from the denominator (customer choice only)
+        "company_non_renewed_terms": int((r["renewal_outcome"] == "Company Non-Renewed").sum()),
+        "voluntary_retention_rate": safe_divide((r["renewal_outcome"] == "Renewed").sum(),
+                                                r["renewal_outcome"].isin(["Renewed", "Customer Non-Renewed"]).sum()),
         "new_policies": int(_in_period(pol["original_inception_date"], start, end).sum()),
     }
 
@@ -196,6 +200,7 @@ def retention_by(t: dict[str, pd.DataFrame], dims: list[str]) -> pd.DataFrame:
     g = r.groupby(dims).agg(terms_up_for_renewal=("term_id", "count"), renewed_terms=("renewed", "sum"),
                             company_non_renewed=("renewal_outcome", lambda s: (s == "Company Non-Renewed").sum())).reset_index()
     g["retention_rate"] = safe_divide(g["renewed_terms"], g["terms_up_for_renewal"])
+    g["voluntary_retention_rate"] = safe_divide(g["renewed_terms"], g["terms_up_for_renewal"] - g["company_non_renewed"])
     return g
 
 

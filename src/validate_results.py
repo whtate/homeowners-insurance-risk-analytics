@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import logging
 import math
 from dataclasses import dataclass, field
@@ -76,6 +77,25 @@ def genie_text(q: str) -> str:
     return "\n".join(json.loads((GENIE_DIR / "responses" / f"{q}.json").read_text(encoding="utf-8"))["text"])
 
 
+def genie_narrative_states(q: str) -> list[str]:
+    """State codes listed in bold (**XX**) in Genie's unedited narrative text for question q."""
+    data = json.loads((GENIE_DIR / "responses" / f"{q}.json").read_text(encoding="utf-8"))
+    texts = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "content" and isinstance(v, str):
+                    texts.append(v)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(data)
+    narrative = max((t for t in texts if "**" in t), key=len)
+    return re.findall(r"\*\*([A-Z]{2})\*\*", narrative)
+
+
 @dataclass
 class Check:
     check_id: str
@@ -90,6 +110,17 @@ class Check:
     flag: bool = False
     extra: dict = field(default_factory=dict)
 
+    @property
+    def check_type(self) -> str:
+        """numeric_value | selection_logic | control_total | wrong_method_demo (see docs/methodology.md section 7)."""
+        if self.check_id.startswith("pitfall_"):
+            return "wrong_method_demo"
+        if self.check_id.startswith("control_"):
+            return "control_total"
+        if self.metric.startswith("state selection"):
+            return "selection_logic"
+        return "numeric_value"
+
     def row(self) -> dict:
         ref = self.values.get("python")
         present = {k: v for k, v in self.values.items() if v is not None and not (isinstance(v, float) and math.isnan(v))}
@@ -99,7 +130,7 @@ class Check:
         if self.check_id.startswith("pitfall_"):   # demonstrations of wrong methods: a mismatch is the expected outcome
             status = "EXPECTED_MISMATCH" if not numeric_ok else "UNEXPECTED_MATCH"
         cols = ["genie", "sql_local", "sql_dbx", "python", "excel", "mcp"]
-        return {"check_id": self.check_id, "genie_question": self.question, "metric": self.metric,
+        return {"check_id": self.check_id, "check_type": self.check_type, "genie_question": self.question, "metric": self.metric,
                 "reporting_period": self.period, "key": self.key,
                 **{f"{c}_result": self.values.get(c) for c in cols},
                 "sources_compared": ",".join(k for k in cols if k in present),
@@ -228,9 +259,12 @@ class Validator:
                 "python": yoy.loc[st, "written_premium_growth_yoy"]}, RATIO_TOL))
             self.add(Check(f"q05_lr_{st}", label5, "loss_ratio", "2024-01..2025-12", st, {
                 "genie": g.loc[st, "loss_ratio"], "python": py_lr[st], "mcp": mcp_lr[st]}, RATIO_TOL))
-        # Genie's narrative selection vs its own stated thresholds (LR < 0.60 and growth > 0.70)
-        listed = ["SC", "FL", "NC", "TN", "AZ"]
-        violates = [s for s in listed if not (g.loc[s, "loss_ratio"] < 0.60 and g.loc[s, "written_premium_growth_yoy"] > 0.70)]
+        # Genie's narrative selection vs its OWN stated thresholds (LR < 0.60 and growth > 0.70), list parsed from the
+        # unedited response. Validated with independent (Pandas) values, not Genie's.
+        listed = genie_narrative_states("q05")
+        own = sorted(s for s in yoy.index if py_lr[s] < 0.60 and yoy.loc[s, "written_premium_growth_yoy"] > 0.70)
+        violates = sorted(set(listed) - set(own))
+        missing = sorted(set(own) - set(listed))
         port_lr = M.portfolio_summary(self.t)["loss_ratio"]
         wp = self.t["policy_terms"]
         wp24 = wp.loc[wp.term_effective_date.dt.year == 2024, "written_premium"].sum()
@@ -238,15 +272,18 @@ class Validator:
         port_g = wp25 / wp24 - 1
         indep = sorted(s for s in yoy.index if py_lr[s] < port_lr and yoy.loc[s, "written_premium_growth_yoy"] > port_g)
         self.add(Check("q05_selection_consistency", label5, "state selection (narrative)", "2024-01..2025-12", ",".join(listed),
-                       {"genie": float(len(violates)), "python": 0.0}, 0.0,
-                       f"Genie's text says 'loss ratio below 0.60 and premium growth above 0.70' but lists {violates}, which do "
-                       f"not meet its own growth threshold (FL growth = {g.loc['FL', 'written_premium_growth_yoy']:.4f}). The 0.60/0.70 "
-                       f"thresholds were invented by Genie. Independent selection using portfolio benchmarks (LR < {port_lr:.4f}, "
-                       f"growth > {port_g:.4f}): {indep}.",
+                       {"genie": float(len(violates) + len(missing)), "python": 0.0}, 0.0,
+                       f"Genie stated its own criteria (loss ratio < 0.60 and premium growth > 0.70; not defined by the question) and "
+                       f"listed {listed}. Applying those same criteria to independently computed values gives {own}: Genie wrongly "
+                       f"included {violates} (FL growth = {yoy.loc['FL', 'written_premium_growth_yoy']:.4f} <= 0.70) and omitted "
+                       f"{missing or 'none'}. NC (LR {py_lr['NC']:.4f}, growth {yoy.loc['NC', 'written_premium_growth_yoy']:.4f}) was "
+                       f"correctly included. Separately, the project's own criterion (portfolio benchmarks: LR < {port_lr:.4f} and growth "
+                       f"> {port_g:.4f}) selects {indep}; NC is excluded there only because its growth is below the portfolio's.",
                        "Do not use narrative lists without checking them against the result table; define 'favorable' and "
                        "'strong' explicitly (portfolio benchmarks) in Genie instructions."))
-        self.genie_summary.append(self._gsum("q05", label5, 20, f"Row values correct; narrative lists {violates} despite "
-                                             f"violating its own threshold; thresholds arbitrary. Independent: {indep}", False))
+        self.genie_summary.append(self._gsum("q05", label5, 0, f"Row values correct. Under Genie's own thresholds the list should be "
+                                             f"{own}; it wrongly added {violates}. Project benchmark selection (different criterion): {indep}",
+                                             False))
         # Q10 follow-up
         label10 = "Which markets warrant further investigation for profitable growth? (+ clarification follow-up)"
         gf = genie_frame("q10_followup").set_index("state")
@@ -426,7 +463,18 @@ class Validator:
                    self.claude_mcp_session, self.portfolio_controls):
             fn()
             log.info("%s done", fn.__name__)
-        return pd.DataFrame([c.row() for c in self.checks]), pd.DataFrame(self.genie_summary)
+        report = pd.DataFrame([c.row() for c in self.checks])
+        g = report[report["genie_result"].notna()]
+        qid = g["check_id"].str.extract(r"^(q\d\d|claude_mcp)")[0]
+        summary = pd.DataFrame(self.genie_summary + [self._gsum(
+            "claude_mcp", "Claude Code -> Databricks-managed Genie MCP: 2025 portfolio loss ratio", 0,
+            "Value returned through MCP matches independent Pandas and MCP-tool values", True)])
+        summary["genie_values_checked"] = summary["question_id"].map(qid.value_counts()).fillna(0).astype(int)
+        summary["numeric_values"] = summary["question_id"].map(qid[g["check_type"] == "numeric_value"].value_counts()).fillna(0).astype(int)
+        summary["selection_checks"] = summary["question_id"].map(qid[g["check_type"] == "selection_logic"].value_counts()).fillna(0).astype(int)
+        summary = summary.drop(columns="checks")[["question_id", "question", "genie_values_checked", "numeric_values",
+                                                   "selection_checks", "result", "finding"]]
+        return report, summary
 
 
 def main() -> None:

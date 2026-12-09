@@ -138,13 +138,21 @@ d["deductible"] = d.deductible.astype(int).astype(str)
 glm = smf.glm("claims ~ roof_age_10y + property_age_10y + C(construction_type, Treatment('Frame')) + C(deductible, Treatment('1000')) + geo_score_10 + C(state, Treatment('TX'))",
               data=d, family=sm.families.Poisson(), offset=np.log(d.earned_exposure)).fit()
 print(f"n = {int(glm.nobs):,} policies, deviance/df = {glm.deviance / glm.df_resid:.3f}")
+print(f"Pearson chi2/df = {glm.pearson_chi2 / glm.df_resid:.3f}")
 rel = pd.DataFrame({"relativity": np.exp(glm.params), "ci_low": np.exp(glm.conf_int()[0]), "ci_high": np.exp(glm.conf_int()[1]), "p_value": glm.pvalues})
 rel"""),
+("md", "**Sensitivity: cluster-robust standard errors.** Policies in the same rating zone share catastrophe events, so their claims are not independent. Refitting with standard errors clustered by `geo_zone_id` (120 zones) gives a more honest interval for the roof-age relativity."),
+("code", """glm_cl = smf.glm(glm.model.formula, data=d, family=sm.families.Poisson(), offset=np.log(d.earned_exposure)).fit(
+    cov_type="cluster", cov_kwds={"groups": pd.factorize(d.geo_zone_id)[0]})
+ci = np.exp(glm_cl.conf_int().loc["roof_age_10y"])
+print(f"roof_age_10y relativity {np.exp(glm_cl.params['roof_age_10y']):.3f}; 95% CI model-based "
+      f"{np.exp(glm.conf_int().loc['roof_age_10y'][0]):.3f}-{np.exp(glm.conf_int().loc['roof_age_10y'][1]):.3f}, zone-clustered {ci[0]:.3f}-{ci[1]:.3f}")"""),
 ("md", """**Reading the GLM**
-- `roof_age_10y`: relativity per 10 years of roof age, holding the other factors constant. A confidence interval entirely above 1 means older roofs have higher claim frequency even after controlling for state, construction and geography.
+- `roof_age_10y`: relativity per 10 years of roof age, holding the other factors in the model constant.
 - Deductible relativities below 1 for higher deductibles are expected: small losses fall below the deductible.
-- Overdispersion: if deviance/df is well above 1, a negative binomial or quasi-Poisson model would give more honest standard errors. That is a documented next step.
-- This frequency model is not a rating plan. Severity would need a separate Gamma GLM, and catastrophe losses should be modeled separately."""),
+- **Dispersion:** Pearson chi2/df is about 0.99, consistent with the Poisson variance assumption, so there is no evidence of overdispersion. Deviance/df is much lower (about 0.59) because most policies have small expected counts, where the deviance ratio is a poor diagnostic; it should not be read as underdispersion or as evidence of a good fit.
+- **Dependence:** claims are not independent. Catastrophe events hit many policies in the same state and zone at once, and each policy contributes up to 24 months of exposure (aggregated here to one row per policy). Conventional (model-based) standard errors assume independence and are likely too narrow, Clustering standard errors by rating zone (below) widens the roof-age interval only slightly in this data; zone clusters do not capture dependence across a whole state's catastrophe event, so intervals may still be too narrow.
+- **Scope:** this is a descriptive frequency model on two years of synthetic data. It is not a rating plan: a rating plan would need a severity model, separate catastrophe loading, credibility, trend and actuarial review."""),
 ("md", "## 4. Why five-way cells mislead (Genie Q6)\nGenie grouped by five characteristics at once, producing over 1,000 cells, then cited the highest-severity cells. Most of those cells contain one or two claims."),
 ("code", """import duckdb
 con = duckdb.connect(str(CFG.DUCKDB_PATH), read_only=True)

@@ -101,7 +101,7 @@ def build() -> dict:
 def write_markdown(kf: dict, score: pd.DataFrame, res: dict, static: pd.DataFrame) -> None:
     p, p24, p25 = kf["portfolio"], kf["portfolio_2024"], kf["portfolio_2025"]
     rows = "\n".join(
-        f"| {r.state} | {usd(r.earned_premium)} | {pct(r.loss_ratio)} | {pct(r.non_cat_loss_ratio)} | {r.claim_frequency * 100:.1f} | "
+        f"| {r.state} | {usd(r.earned_premium)} | {usd(r.incurred_loss)} | {int(r.claim_count):,} | {pct(r.loss_ratio)} | {pct(r.non_cat_loss_ratio)} | {r.claim_frequency * 100:.1f} | "
         f"{usd(r.claim_severity)} | {pct(r.written_premium_growth_yoy)} | {pct(r.quote_to_bind_rate)} | {pct(r.retention_rate)} |"
         for r in score.sort_values("loss_ratio", ascending=False).itertuples())
     q = res["quarterly_trend"]
@@ -136,8 +136,10 @@ Written premium growth 2025 vs 2024: {pct(kf['portfolio_written_premium_growth']
 
 ## State scorecard (24 months; growth = 2025 vs 2024 written premium)
 
-| State | Earned premium | Loss ratio | Non-cat LR | Freq /100 | Severity | WP growth | Quote-to-bind | Retention |
-|---|---|---|---|---|---|---|---|---|
+Loss ratio = incurred losses / earned premium (both columns shown so each ratio can be recomputed). Claims exclude Closed Without Payment. Retention = renewed / all renewal decisions (incl. company non-renewals).
+
+| State | Earned premium | Incurred losses | Claims | Loss ratio | Non-cat LR | Freq /100 | Severity | WP growth | Quote-to-bind | Retention |
+|---|---|---|---|---|---|---|---|---|---|---|
 {rows}
 
 ![Loss ratio by state](../docs/screenshots/loss_ratio_by_state.png)

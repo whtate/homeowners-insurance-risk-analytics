@@ -9,7 +9,7 @@ validated. **All data is synthetic.** Windows, Python 3.13 venv at `.venv`.
 ## Commands
 ```powershell
 .\.venv\Scripts\python.exe run_pipeline.py              # generate -> clean -> DuckDB -> metrics/report -> sample -> tests
-.\.venv\Scripts\python.exe -m pytest                     # 76 tests
+.\.venv\Scripts\python.exe -m pytest                     # 77 tests
 .\.venv\Scripts\python.exe databricks\setup.py           # upload + run Databricks job (profile kin-portfolio)
 .\.venv\Scripts\python.exe genie\build_space.py          # create/update Genie space
 .\.venv\Scripts\python.exe genie\run_questions.py        # ask Genie, capture responses (auto-redacted)

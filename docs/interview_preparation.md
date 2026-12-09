@@ -77,8 +77,9 @@ annual loss rather than changing base rates.
 
 **14. How do you know roof age matters and isn't just a proxy for state?**
 I fit a Poisson GLM with a log-exposure offset, controlling for state, construction, deductible, property age and
-geography. Roof age remained significant: 1.18x frequency per 10 years (95% CI 1.14 to 1.23). Deviance/df was 0.59, so
-overdispersion is not inflating significance.
+geography. Roof age remained significant: 1.18x frequency per 10 years (95% CI 1.14 to 1.23). Pearson chi-square/df was 0.99, so
+there was no overdispersion. Because policies in a rating zone share catastrophe events, I also refit with standard errors
+clustered by zone: the interval barely moved (1.14 to 1.22). It is still a descriptive model on two years of data, not a rating plan.
 
 **15. What would a severity model look like?**
 A Gamma GLM with log link on claim-level incurred, possibly with catastrophe claims modeled separately, then combined with
@@ -98,8 +99,8 @@ definitions and join rules, join specs, three SQL measures, a filter and seven e
 questions were benchmarks only, *not* examples, so Genie couldn't just replay my SQL.
 
 **18. What did Genie get wrong?**
-Its numbers were right in all 152 computed values I checked. The errors were in interpretation. Q5: it invented thresholds and listed
-Florida as meeting "growth > 70%" with 69.6% growth. Q4: it silently restricted the answer to 2025. Q6: it drew conclusions
+Its numbers were right in all 151 computed values I checked. The errors were in interpretation. Q5: it set its own thresholds (loss ratio under 60%, growth over 70%), then listed
+Florida, which has 69.6% growth. Under its own thresholds the right list was AZ, NC, SC and TN, so Florida was the only error. Q4: it silently restricted the answer to 2025. Q6: it drew conclusions
 from cells with one claim. Q3: it omitted the immaturity caveat. So I validate the framing and narrative, not just the arithmetic.
 
 **19. How did you validate Genie independently?**
@@ -119,9 +120,9 @@ connection gets a short-lived token at connect time through a header helper. The
 and offers no free-form SQL. Captured evidence was redacted for user ids and local paths, and I scanned for secrets before committing.
 
 **22. How much did you rely on Claude Code, and how do you know the code is right?**
-Claude Code wrote most of the code under my direction. Correctness rests on 76 automated tests (including a hand-calculated
+Claude Code wrote most of the code under my direction. Correctness rests on 77 automated tests (including a hand-calculated
 fixture), 48 data checks, 170 cross-source validation checks, a reproducibility check, and my own manual exercises. The
-development log lists 20 real errors found and fixed, including a silent string truncation that made retention exactly 100%.
+development log lists 23 real errors found and fixed, including a silent string truncation that made retention exactly 100%.
 
 ## Business communication
 

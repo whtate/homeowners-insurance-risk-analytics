@@ -75,6 +75,17 @@ def test_retention_excludes_cancelled_and_pending(tiny):
     assert s["retention_rate"] == pytest.approx(0.5)
 
 
+def test_company_non_renewal_in_overall_but_not_voluntary_retention(tiny):
+    # Turn the Pending term into a company non-renewal: decisions = Renewed, Customer NR, Company NR.
+    pt = tiny["policy_terms"].copy()
+    pt.loc[pt["renewal_outcome"] == "Pending", "renewal_outcome"] = "Company Non-Renewed"
+    s = M.portfolio_summary({**tiny, "policy_terms": pt}, *WINDOW)
+    assert s["terms_up_for_renewal"] == 3                         # overall denominator includes company non-renewals
+    assert s["retention_rate"] == pytest.approx(1 / 3)
+    assert s["voluntary_retention_rate"] == pytest.approx(1 / 2)  # customer decisions only
+    assert s["company_non_renewed_terms"] == 1
+
+
 def test_conversion(tiny):
     s = M.portfolio_summary(tiny, *WINDOW)
     assert s["quote_to_bind_rate"] == pytest.approx(0.25)

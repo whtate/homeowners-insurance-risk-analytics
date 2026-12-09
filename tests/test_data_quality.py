@@ -126,6 +126,10 @@ def test_full_data_injected_issues_were_all_detected():
     assert get("quotes", "nonstandard_state_code") == manifest["quotes"]["lowercase_state_codes"]
     assert get("claims", "nonstandard_claim_type") == manifest["claims"]["nonstandard_claim_type_labels"]
     assert get("policies", "null_values:property_age") == manifest["policies"]["null_property_age"]
+    # missing construction type: counted after de-duplication (some injected duplicates copied null rows)
+    clean = pd.read_csv(C.REPORTS_DIR / "data_quality_report.csv").query("stage == 'clean_validation'")
+    assert int(clean[(clean.table == "quotes") & (clean.check == "unknown_construction_type")].failed_rows.sum()) == \
+        manifest["quotes"]["null_construction_type"]
 
 
 @requires_full_data

@@ -52,7 +52,7 @@ force reached 21,385 at December 2025.
 ## How the numbers were checked
 
 Every figure was reproduced by independent methods: Pandas, SQL on base tables in DuckDB and Databricks, and MCP tools.
-Databricks Genie was evaluated on 10 business questions. Its arithmetic was correct in all 152 computed values checked. It made one
+Databricks Genie was evaluated on 10 business questions. Its arithmetic was correct in all 151 computed values checked. It made one
 narrative error (Q5) and three interpretation problems: a silent change of period, a missing immaturity caveat, and
 conclusions from cells with a single claim. Details: [`validation_report.csv`](validation_report.csv), [`../genie/configuration.md`](../genie/configuration.md).
 

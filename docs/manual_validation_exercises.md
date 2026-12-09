@@ -30,13 +30,18 @@ From `reports/portfolio_performance_report.md`, take 2025 incurred ($49,403,469)
 Compute 49,403,469 / 72,658,460 and 49,403,469 / (72,658,460 x 1.05) on a calculator. Explain why this is *not*
 "a 5% rate increase improves profit by 3.2 points" (customer response, expenses, adverse selection, regulation, timing of earning).
 
-## 4. Louisiana retention (expected 76.9%)
+## 4. Louisiana retention (expected 76.9%) and loss ratio (141.2%)
 ```sql
 SELECT SUM(CASE WHEN t.renewal_outcome = 'Renewed' THEN 1 ELSE 0 END) * 1.0 / COUNT(*)
 FROM policy_terms t JOIN policies p USING (policy_id)
 WHERE p.state = 'LA' AND t.renewal_outcome IN ('Renewed', 'Customer Non-Renewed', 'Company Non-Renewed');
 ```
-Then compute it the *wrong* way, from `policies.renewal_status`, and explain the difference (one row per policy vs one row per renewal decision; cancelled and pending terms).
+Also verify the Louisiana **loss ratio** (expected 141.2%), which the state scorecard now lets you recompute:
+```sql
+SELECT (SELECT SUM(c.incurred_loss) FROM claims c JOIN policies p USING (policy_id) WHERE p.state = 'LA')   -- 15,161,973.90
+     / (SELECT SUM(e.earned_premium) FROM monthly_exposure e JOIN policies p USING (policy_id) WHERE p.state = 'LA');  -- 10,735,970.14
+```
+Then compute retention the *wrong* way, from `policies.renewal_status`, and explain the difference (one row per policy vs one row per renewal decision; cancelled and pending terms).
 
 ## 5. Fan-out demonstration (expected about 17x)
 ```sql

@@ -42,6 +42,9 @@ build session on 2026-12-09 (Claude Code, Opus 5.5, with the repository owner re
 | 18 | Saved workbook contained the local folder path (`x15ac:absPath` in workbook.xml) | Excel records the save location | Build strips the element post-save; the data folder is a parameter set by the macro at refresh time | Unzip + grep scan; workbook reopens and RunAll reproduces identical values |
 | 19 | Worksheets created in reverse order | pywin32 ignored the `After=` keyword in `Worksheets.Add` | Pass it positionally | Sheet order checked on reopen |
 | 20 | Dashboard verifier: ``COUNT(`*`)`` unresolved | Dashboard field syntax is not plain SQL | Verifier translates it to `COUNT(*)`; the dashboard itself was unaffected | 13 widget queries return validated values |
+| 21 | Docs claimed "152 of 152 Genie values" | Counted rows with a Genie value without separating selection-logic checks; the summary CSV used hard-coded counts | `check_type` column; counts derived from rows: 151 computed values + 2 selection checks (found via review R03) | Re-run validation; counts reconcile |
+| 22 | Validation crashed: `'function' object has no attribute '__mro__'` | New helper inserted between `@dataclass` and `class Check` | Moved the decorator back | Validation runs |
+| 23 | Q05 check compared Genie's list with a different criterion (portfolio benchmarks) than the one Genie stated | Design flaw in the check (review R02) | Check applies Genie's own thresholds to independent values; benchmark selection reported separately | NC correctly shown as included; FL is the only error |
 
 ## Notable decisions
 

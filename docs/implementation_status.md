@@ -23,7 +23,7 @@ Last updated: 2026-12-09.
 | Local MCP server (13 read-only tools) | ✅ | `mcp/server.py`; protocol test passes |
 | Databricks-managed Genie MCP used from Claude Code | ✅ | `docs/evidence/claude_code_mcp_session.jsonl` |
 | Independent validation (170 checks) | ✅ | 159 PASS, 7 FLAG, 1 FAIL (Genie Q5), 3 EXPECTED_MISMATCH |
-| Automated tests | ✅ | 76 passed |
+| Automated tests | ✅ | 77 passed (re-run 2026-12-09 after review corrections) |
 | Charts & automated report | ✅ | `docs/screenshots/`, `reports/portfolio_performance_report.md` |
 | Executive summary & business recommendations | ✅ | `reports/executive_summary.md`, `docs/business_recommendations.md` |
 | Documentation (README, CLAUDE.md, methodology, architecture, AI usage, dev log, interview prep, resume) | ✅ | `docs/` |

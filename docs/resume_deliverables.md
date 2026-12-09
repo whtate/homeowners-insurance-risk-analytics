@@ -1,53 +1,75 @@
 # Resume Deliverables
 
 Every claim below is backed by a tested artifact in this repository (see the README "What is verified" table).
-Not built, so not listed: Power BI report, severity model.
+This is a **personal, AI-assisted portfolio project on synthetic data**, not insurance employment. Claude Code wrote most
+of the code under my direction; I specified, reviewed and validated it. Not built, so not listed: Power BI report,
+severity model.
 
-## Project title
+## 1. One-line project description
 
-**Homeowners Insurance Pricing & Risk Analytics (AI-Assisted, Independently Validated)**
+Homeowners insurance pricing & risk analytics on a synthetic 25k-policy book (Python, SQL, Databricks), with Databricks
+Genie's answers independently validated against SQL, Pandas and Excel.
 
-## One-line description (resume project heading)
+## 2. Two-line resume bullet
 
-Synthetic homeowners pricing & risk analytics in Python, SQL and Databricks, with Databricks Genie answers independently
-validated across 170 checks against SQL, Pandas, MCP tools and an Excel model.
+Built an AI-assisted homeowners pricing analytics project (25k policies, 5k claims, 325k exposure records; Python, SQL,
+Databricks) and audited Databricks Genie's answers: 151/151 computed values correct, but 4 judgment errors caught.
 
-## Short description (2-3 sentences, for applications or portfolio)
+## 3. Three bullets for a one-page resume
 
-Built an end-to-end homeowners insurance analytics project on a synthetic 25k-policy book: data generation and quality
-checks, a constrained SQL database, a Databricks Delta pipeline, an AI/BI dashboard, an Excel model (Power Query,
-PivotTables, VBA), and loss ratio, frequency, severity, conversion and retention analysis. Configured Databricks Genie
-and connected it to Claude Code through MCP, then audited its answers: all 152 computed values were correct, but one
-narrative conclusion was wrong and three answers had interpretation flaws. Tested with 76 automated tests and 170
-cross-source validation checks.
+**Homeowners Insurance Risk Analytics** (personal project, synthetic data) | Python, SQL, Databricks, Genie, MCP, Excel
+- Analyzed loss ratio, claim frequency and severity, quote-to-bind conversion and retention across 10 states and 24 months (24,914 policies, 5,119 claims, 325,625 exposure records) using Python/Pandas, DuckDB and Databricks SQL; a Poisson GLM linked roof age to +18% claim frequency per 10 years.
+- Configured Databricks Genie and connected Claude Code to it through Databricks-managed MCP plus a 13-tool read-only MCP server; across 170 validation checks, Genie's 151 computed values were all correct, but I caught a wrong selection, an unrequested period change, a missing data-maturity caveat and conclusions drawn from one-claim samples.
+- Built a Unity Catalog / Delta Lake / PySpark pipeline on serverless Jobs, an AI/BI dashboard, and an Excel model (Power Query, PivotTables, VBA) that matched SQL and Python on 47/47 checks; 48 data-quality checks and 77 automated tests pass.
 
-## Resume bullets (choose 3-4)
+## 4. Technical skills (used in this project)
 
-- Built an end-to-end homeowners insurance analytics project on a 25k-policy, 5k-claim synthetic book (10 states, 24 months), computing loss ratio, frequency, severity, conversion and retention with Python/Pandas and SQL (DuckDB, Databricks SQL).
-- Engineered a Databricks pipeline (Unity Catalog, Delta tables, PySpark, serverless Jobs) with automated data-quality and control-total validation (48 local and 38 in-cloud checks).
-- Configured Databricks Genie with formal metric definitions, join rules and benchmarks; independently validated 10 AI-generated analyses across 170 cross-source checks. Numbers were correct, but I caught 1 narrative error and 3 interpretation flaws (scope drift, invented thresholds, non-credible samples).
-- Built a read-only MCP server (13 governed metric tools) and connected Claude Code to Databricks' managed Genie MCP with OAuth, so an AI agent's answer could be validated in the same workflow.
-- Identified catastrophe-driven loss ratios (LA 141%, MS 112%) with adverse-selection signals, and roof age as a key frequency driver (Poisson GLM: +18% per 10 years, 95% CI 14-23%), and translated them into hedged, prioritized recommendations.
-- Built an Excel workbook (Power Query over 325k exposure rows, PivotTables, VBA automation) and a Databricks AI/BI dashboard; the Excel results matched SQL and Python on all 47 cross-checks.
-- Modeled premium-change scenarios with documented assumptions and exclusions, showing that a 7% severity trend more than offsets a 5% rate increase.
+Python (pandas, NumPy, statsmodels, matplotlib, Jupyter) · SQL (DuckDB, Databricks SQL; CTEs, window functions, constraints) ·
+Databricks (Unity Catalog, Delta Lake, PySpark, serverless Jobs, AI/BI dashboards, Genie) · Model Context Protocol ·
+Claude Code · Excel (Power Query, PivotTables, SUMIFS, VBA) · pytest · Git/GitHub
 
-## Skills line
+## 5. GitHub repository description (350 characters max)
 
-Python (pandas, NumPy, statsmodels, matplotlib), SQL (window functions, CTEs, constraints), DuckDB, Databricks (Unity Catalog,
-Delta, PySpark, SQL warehouse, Jobs, Genie, managed MCP), Model Context Protocol, Claude Code, Jupyter, pytest, Git/GitHub.
-Excel (Power Query, PivotTables, VBA), Databricks AI/BI dashboards. *(Power BI: not built - do not list.)*
+Synthetic homeowners insurance pricing & risk analytics: loss ratio, frequency, severity, conversion and retention in Python, SQL and Databricks, with Databricks Genie answers (via Claude Code + MCP) independently validated against SQL, Pandas and Excel across 170 checks.
 
-## LinkedIn / portfolio summary (short)
+## 6. AI-assisted analytical experience (short explanation)
 
-> I built a homeowners pricing-and-risk analytics project to practice the workflow of a modern pricing analyst: SQL and
-> Python metrics, a Databricks pipeline, and AI tools (Databricks Genie and Claude Code via MCP). Then I tested whether the
-> AI's answers were right. Genie's numbers matched my independent calculations every time, but its interpretations didn't
-> always hold up: it invented thresholds, changed the period without saying so, and drew conclusions from one-claim samples.
-> Validating the framing, not just the math, is the skill I want to bring to a pricing team. (Synthetic data.)
+I used AI in two roles. As a **development tool**, Claude Code wrote most of the code from my specification while I
+reviewed outputs and required evidence: tests, independent implementations and a reproducibility check. As an
+**analytical tool under evaluation**, I configured Databricks Genie with formal metric definitions and checked every
+answer against my own SQL, Python and Excel calculations. Genie's arithmetic was right every time. Its judgment was
+not: it invented thresholds, changed the period without saying so, skipped a data-maturity caveat, and drew conclusions
+from one-claim samples. An independent review (ChatGPT) of my documentation found further issues, which I investigated
+and fixed or explained. My takeaway: AI speeds up the calculation work, and the analyst's value is in definitions,
+scope and skepticism.
 
-## Interview elevator pitch (30 seconds)
+## 7. 30-second interview explanation
 
-"I built a synthetic homeowners book and analyzed it the way a pricing team would: loss ratio, frequency and severity by
-state and risk characteristic, conversion and retention, and simple rate scenarios. I set up Databricks Genie to answer
-business questions and then audited every answer against my own SQL and Python. The math was right; the judgment
-wasn't always. That's the part I focus on."
+"I built a synthetic homeowners book of about 25,000 policies and analyzed it the way a pricing team would: loss ratio,
+frequency and severity by state and risk characteristic, conversion, retention and simple rate scenarios. Then I set up
+Databricks Genie to answer the same business questions and audited every answer against my own SQL, Python and Excel.
+All 151 numbers it computed were right, but four answers had judgment problems, like inventing thresholds or quietly
+changing the time period. Catching that is the part of the job I think matters most."
+
+## 8. Two-minute technical explanation
+
+"The data is synthetic but structured like a real book: policies with annual terms, monthly earned exposure, quotes,
+claims with payments and reserves valued at year-end, and random catastrophe events. The rating plan deliberately
+under-prices some risks. The raw data has injected defects, and the cleaning step has to find them; 48 checks verify the
+result.
+
+Everything is loaded into DuckDB with enforced keys and into Databricks: Unity Catalog, Delta tables built with PySpark,
+and a serverless job that validates control totals in the cloud. The metrics follow strict definitions: ratios of sums,
+earned premium from exposure, and claims excluding closed-without-payment. Losses and premium are aggregated separately,
+because joining claims to monthly exposure inflates losses about 17 times.
+
+The main findings: LA and MS run above 100% loss ratios, but their non-catastrophe loss ratios are normal, so the issue
+is catastrophe load. Those states also convert quotes best, which suggests adverse selection. A Poisson GLM shows roof
+age adds about 18% claim frequency per decade after controlling for state and construction.
+
+For AI, I configured Genie through its API and connected Claude Code to it through Databricks' managed MCP endpoint,
+plus my own read-only MCP server with 13 metric tools. I didn't connect the managed SQL endpoint because it allows writes.
+A validation framework compares Genie with base-table SQL, Pandas, Databricks, MCP and an Excel model: 170 checks. All
+151 values Genie computed were correct. The failures were judgment: in one answer it made up thresholds and then broke
+them. Claude Code wrote most of the code; my part was the specification, the review, and insisting that every claim be
+backed by a test or an independent calculation, including when an outside review found mistakes in my own counts."

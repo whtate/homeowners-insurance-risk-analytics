@@ -59,7 +59,7 @@ with appropriate credibility. Consider roof-age-based underwriting rules for roo
 | NC | 53.4% | 35.2% | +72.8% | 91.5% | 15.2% |
 | FL | 50.1% | 23.3% | +69.6% | 85.4% | 18.5% |
 
-AZ, SC and TN have loss ratios below the portfolio *and* growth above the portfolio's +74.4%, but non-catastrophe loss
+Under a different screen (loss ratio below the portfolio's 69.3% *and* premium growth above the portfolio's +74.4%), AZ, SC and TN qualify, but non-catastrophe loss
 ratios above the portfolio's (41-49%). For them, the attritional (non-catastrophe) experience is the concern.
 
 **Recommendation:** NC and FL warrant further study for controlled growth. That study should cover catastrophe-model

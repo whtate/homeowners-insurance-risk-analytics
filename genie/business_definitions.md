@@ -22,6 +22,7 @@ Division by zero returns NULL / NaN (never 0, never an error).
 | **Claim severity** | Average cost per counted claim | incurred losses | claim count | same | USD per claim |
 | Loss cost (pure premium) | Losses per unit of exposure | incurred losses | earned exposure | same | USD per house-year |
 | **Quote-to-bind conversion** | Share of quotes that became policies | quotes with `conversion_status = 'Bound'` | all quotes | `quote_date` | % |
+| Voluntary retention rate | Retention among customer decisions only | terms with `renewal_outcome = 'Renewed'` | terms with outcome in (Renewed, Customer Non-Renewed) | `term_expiration_date` | % |
 | **Retention rate** | Share of renewal decisions that renewed | terms with `renewal_outcome = 'Renewed'` | terms with outcome in (Renewed, Customer Non-Renewed, Company Non-Renewed) | `term_expiration_date` | % |
 | Policies in force (PIF) | Policies active at month end | `COUNT(monthly_exposure)` where `policy_status = 'Active'` | - | month | policies |
 | **Policy growth** | Change in PIF | PIF at Dec-2025 | PIF at Dec-2024 | year-end | % (minus 1) |
@@ -40,6 +41,32 @@ Division by zero returns NULL / NaN (never 0, never an error).
 | Retention uses `policy_terms`, not `policies.renewal_status` | `policies` holds one row per policy (latest state); it cannot give the number of renewal decisions in a period. Mid-term cancellations and pending terms are not renewal decisions. |
 | Frequency uses exposure, not policy counts | A policy in force for 1 month is 1/12 of a house-year; counting policies overstates the denominator for new and cancelled business. |
 | Latest months are immature | Claims reported after 2025-12-31 are missing (IBNR) and open reserves will develop; flag Nov-Dec 2025. |
+
+## Claim-count convention (frequency and severity)
+
+The same claim count is used as the **frequency numerator** and the **severity denominator**: reported claims with an
+accident date in the period, **excluding `Closed Without Payment`** (open claims with case reserves are included).
+Incurred losses include every claim; Closed Without Payment claims carry $0 incurred, so excluding them changes counts
+only. Exposure is earned house-years for the same months. All values are valued at 2025-12-31 (claims not yet reported
+are absent: no IBNR).
+
+Why: frequency x severity should equal loss cost (incurred / exposure) for the same claim set. Counting zero-payment claims
+raises frequency and lowers severity by the same factor and blurs the severity trend. Other conventions are common in
+practice and give different levels, so the convention must always be stated (24 months, this data):
+
+| Convention | Claims | Frequency per 100 house-years | Severity |
+|---|---|---|---|
+| **Project: reported, excluding Closed Without Payment** | 4,508 | **17.2** | **$17,041** |
+| All reported claims (incl. Closed Without Payment) | 5,119 | 19.5 | $15,007 |
+| Claims with a payment to date | 4,214 | 16.0 | - |
+
+## Retention convention
+
+Retention is measured on **renewal decisions in `policy_terms`** (terms expiring in the period), never on policy counts.
+The headline **retention rate includes company non-renewals in the denominator**: it is the share of the book reaching
+a renewal decision that renewed (87.5%). **Voluntary retention** excludes company non-renewals and reflects customer choice
+only (88.2%; 146 company non-renewals in 24 months). Mid-term cancellations and pending terms are not renewal decisions and
+are excluded from both.
 
 ## Pricing scenario convention
 

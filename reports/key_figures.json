@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-09T19:27:09+00:00",
+ "generated_at_utc": "2026-12-09T20:09:10+00:00",
  "window": [
   "2024-01-01",
   "2025-12-31"
@@ -22,6 +22,8 @@
   "terms_up_for_renewal": 18616.0,
   "renewed_terms": 16283.0,
   "retention_rate": 0.8746776966050709,
+  "company_non_renewed_terms": 146.0,
+  "voluntary_retention_rate": 0.881591770438549,
   "new_policies": 18714.0
  },
  "portfolio_2024": {
@@ -42,6 +44,8 @@
   "terms_up_for_renewal": 5941.0,
   "renewed_terms": 5337.0,
   "retention_rate": 0.8983336138697189,
+  "company_non_renewed_terms": 12.0,
+  "voluntary_retention_rate": 0.9001517962556923,
   "new_policies": 7844.0
  },
  "portfolio_2025": {
@@ -62,6 +66,8 @@
   "terms_up_for_renewal": 12675.0,
   "renewed_terms": 10946.0,
   "retention_rate": 0.8635897435897436,
+  "company_non_renewed_terms": 134.0,
+  "voluntary_retention_rate": 0.872817159716131,
   "new_policies": 10870.0
  },
  "portfolio_non_cat_loss_ratio": 0.3529403836553561,

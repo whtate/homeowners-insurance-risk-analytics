@@ -53,7 +53,7 @@ evaluation, not as answer context), and the example SQL covers different questio
 | 2 | Lowest loss ratios | PASS | Same. |
 | 3 | Monthly frequency & severity | FLAG | 48 values match; Genie did not mention that Nov-Dec 2025 are immature although instructed to. |
 | 4 | Unfavorable risk segments | FLAG | Values correct, but Genie silently limited the answer to 2025 (no period was asked). Ranking is the same over 24 months. |
-| 5 | Favorable LR and strong growth | **FAIL** | Row values correct, but the narrative invented thresholds (LR < 60%, growth > 70%) and then listed FL (growth 69.6%) as meeting them. Independent selection vs portfolio benchmarks: AZ, SC, TN. |
+| 5 | Favorable LR and strong growth | **FAIL** | Row values correct. The narrative set its own thresholds (LR < 60%, growth > 70%); under them the correct list is AZ, NC, SC, TN. Genie also listed FL (growth 69.6%), its only selection error. The project's separate portfolio-benchmark criterion (LR < 69.25%, growth > 74.43%) gives AZ, SC, TN. |
 | 6 | Characteristics vs claim cost | FLAG | Genie grouped by 5 characteristics (1,109 cells) and cited single-claim cells. Values reproduce, but the evidence is statistically unsupported; the conclusion (older roofs cost more) is supported by the one-way analysis and the GLM instead. |
 | 7 | Conversion by state | PASS | 10/10 match. |
 | 8 | Retention by customer segment | PASS | 36/36 match (minimum 85 terms per cell). |
